@@ -37,3 +37,11 @@ Open `/products/arc-band` for the gold ring configurator. Purity (14K/18K/22K), 
 The loading screen now fills a jewellery emblem at module, renderer and font-readiness milestones. The hero uses a richly coloured emerald with restrained white highlights.
 
 The hero now seats the emerald before revealing the chain. The chain grows symmetrically from the bail along a fixed, collision-free path; the entire necklace shares one transform during the pullback. Scroll damping is independent of display refresh rate. The rendered pendant aligns to the photographed pendant before a coordinated crossfade.
+
+## Vercel deployment
+
+Import `jashdoshi/jewellery-demo` with Root Directory set to the repository root (`.`), where `package.json` and `vercel.json` live. The application is already at the GitHub repository root; do not set this to `atelier-elan`, `src`, or `public`.
+
+The committed `vercel.json` explicitly selects the Next.js framework, runs `npm run build`, and resets the Output Directory to automatic detection. Keep the dashboard Output Directory override disabled; do not select `public`, which contains images but no application pages. Next.js handles the static export and its route metadata. Redeploy after changing dashboard settings or importing the configuration commit.
+
+If images load but `/` and `/products/arc-band` return Vercel `NOT_FOUND`, verify the root directory and that the latest deployment includes `vercel.json` before debugging the hero animation.
