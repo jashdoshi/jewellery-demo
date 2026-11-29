@@ -1,0 +1,29 @@
+# ATELIER ÉLAN
+
+A Next.js / TypeScript recreation of the supplied jewellery hero. Scroll through a live Three.js emerald, an open gold setting, an assembled necklace, and a campaign portrait. This is an illustrative design study, not a functioning store.
+
+## Architecture
+
+- `src/app`: document metadata, landing route, responsive visual tokens and styling.
+- `src/features/hero`: public `Hero` component, pure scroll mapping, geometry construction, and a disposable WebGL adapter. No backend, database, account, or checkout is required.
+- `public/images`: a generated campaign photograph. The 3D jewellery is built procedurally.
+
+## Setup and local development
+
+Use Node.js 22+ and npm. Run `npm ci`, then `npm run dev`. Open the local URL printed by Next.js. No environment variables are needed; see `.env.example`.
+
+## Validation
+
+`npm test` checks scroll boundaries and reversible transitions. `npm run typecheck`, `npm run lint`, and `npm run format:check` validate source. `npm run build` produces the static `out` directory. Browser checks cover desktop, mobile, chapter navigation, reverse scrolling, dialogs, and reduced motion.
+
+## Deployment
+
+The application uses Next.js static export. Serve `out` using any static host; Next.js server features are intentionally unused. Sites identity and static output live in `.openai/hosting.json`. Development uses the Next.js dev server; production uses the generated static files. Never deploy `node_modules` or `.next` as the static root.
+
+## Contributing
+
+Use a `codex/` feature branch and Conventional Commits. Keep changes within the hero feature or app styling as appropriate. Pull requests should include successful checks and responsive screenshots. The pre-commit hook runs lint-staged; CI enforces formatting, lint, types, domain tests, build, and high/critical dependency auditing.
+
+## Reference and limitations
+
+The reference is a 6.109-second video filming a laptop. Only the website inside the screen is recreated. The user selected scroll-driven pinning and live 3D, accepting jewellery detail differences. Original 3D assets, font files, and photography were not supplied. The campaign photograph was generated for this project. Reduced-motion and WebGL-unavailable visitors receive the static portrait. The reference's original scrolling mechanics cannot be determined from the clip.
