@@ -20,7 +20,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-import { createEmerald, createSetting } from './jewellery';
+import { createDiamond, createSetting } from './jewellery';
 import { transition } from './story';
 
 const CHAIN_LINK_COUNT = 180;
@@ -39,8 +39,8 @@ function createShadow(): Mesh<PlaneGeometry, MeshBasicMaterial> {
   const context = canvas.getContext('2d');
   if (context) {
     const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gradient.addColorStop(0, 'rgba(0,65,42,0.22)');
-    gradient.addColorStop(1, 'rgba(0,65,42,0)');
+    gradient.addColorStop(0, 'rgba(0,0,0,0.16)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0)');
     context.fillStyle = gradient;
     context.fillRect(0, 0, 128, 128);
   }
@@ -83,7 +83,7 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
   const key = new DirectionalLight('#fff5dc', 2.5);
   key.position.set(-4, 5, 6);
   scene.add(key);
-  const rim = new DirectionalLight('#d5fff3', 2.3);
+  const rim = new DirectionalLight('#edf2ff', 2.3);
   rim.position.set(4, 1, -2);
   scene.add(rim);
   const gold = new MeshStandardMaterial({
@@ -93,9 +93,9 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
     envMapIntensity: 0.85,
   });
   const assembly = new Group();
-  const emerald = createEmerald();
+  const diamond = createDiamond();
   const setting = createSetting(gold);
-  assembly.add(emerald, setting);
+  assembly.add(diamond, setting);
   scene.add(assembly);
   const chain = new InstancedMesh(
     new TorusGeometry(0.062, 0.014, 7, 10),
@@ -124,8 +124,8 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
     const scale = 1.45 - necklace * 0.94;
     assembly.scale.setScalar(scale);
     assembly.position.y = -necklace * 1.05;
-    emerald.position.y = (1 - seated) * transition(progress, 0.29, 0.38) * 1.25;
-    emerald.rotation.set(
+    diamond.position.y = (1 - seated) * transition(progress, 0.29, 0.38) * 1.25;
+    diamond.rotation.set(
       (1 - seated) * 0.18,
       (1 - seated) * (-0.65 + progress * 7.3),
       (1 - seated) * -0.24,
@@ -161,9 +161,9 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
     shadow.material.opacity = 1 - necklace;
     shadow.scale.x = 1 - necklace * 0.4;
     scene.updateMatrixWorld(true);
-    emerald.material.uniforms.uCameraLocal.value.copy(camera.position);
-    emerald.worldToLocal(emerald.material.uniforms.uCameraLocal.value);
-    emerald.material.uniforms.uWorldMatrix.value.copy(emerald.matrixWorld);
+    diamond.material.uniforms.uCameraLocal.value.copy(camera.position);
+    diamond.worldToLocal(diamond.material.uniforms.uCameraLocal.value);
+    diamond.material.uniforms.uWorldMatrix.value.copy(diamond.matrixWorld);
     renderer.render(scene, camera);
   }
 

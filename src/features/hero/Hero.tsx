@@ -4,6 +4,7 @@
 import { useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 
+import { LoadingScreen } from './LoadingScreen';
 import { getStage, STORY_STAGES, transition } from './story';
 import { useJewelleryStory } from './use-jewellery-story';
 
@@ -55,6 +56,7 @@ export function Hero(): ReactElement {
 
   return (
     <>
+      <LoadingScreen isReady={renderState !== 'loading'} />
       <a className="skip-link" href="#signature">
         Skip the animation
       </a>
@@ -73,8 +75,8 @@ export function Hero(): ReactElement {
           <span />
           <span />
         </button>
-        <a className="wordmark" href="#" aria-label="Atelier Élan home">
-          ATELIER ÉLAN
+        <a className="wordmark" href="#" aria-label="Jems N Jewels home">
+          JEMS N JEWELS
         </a>
         <button
           className="header-contact"
@@ -95,7 +97,7 @@ export function Hero(): ReactElement {
               <span aria-hidden="true">/</span>
               <span>Collection</span>
               <span aria-hidden="true">/</span>
-              <span>The emerald</span>
+              <span>The diamond</span>
             </div>
             <div className="story-headings" aria-live="polite">
               {STORY_STAGES.map((item, index): ReactElement => (
@@ -117,17 +119,12 @@ export function Hero(): ReactElement {
               className="jewellery-canvas"
               aria-hidden="true"
             />
-            {renderState === 'loading' && (
-              <p className="loading-state" role="status">
-                Preparing the stone<span>ATELIER ÉLAN</span>
-              </p>
-            )}
             <figure className="portrait">
               {/* A native image avoids a runtime image service in the static export. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/emerald-editorial.webp"
-                alt="An oval emerald in a four-prong gold setting, worn on a delicate gold necklace."
+                src="/images/diamond-editorial.webp"
+                alt="An oval diamond in a four-prong gold setting, worn on a delicate gold necklace."
                 width={1536}
                 height={1024}
                 fetchPriority="high"
@@ -174,18 +171,18 @@ export function Hero(): ReactElement {
               <span className="scroll-prompt">
                 Scroll to discover <span aria-hidden="true">↓</span>
               </span>
-              <span>Emerald · 18k gold</span>
+              <span>Diamond · 18k gold</span>
             </div>
           </div>
         </section>
         <section id="signature" className="signature-section">
-          <p>ATELIER ÉLAN</p>
+          <p>JEMS N JEWELS</p>
           <h2>From stone to signature.</h2>
           <button
             className="text-button"
             onClick={(): void => openDetails('piece')}
           >
-            Discover the emerald pendant <span aria-hidden="true">+</span>
+            Discover the diamond pendant <span aria-hidden="true">+</span>
           </button>
           <button className="replay-button" onClick={(): void => goToStage(0)}>
             Experience the story again
@@ -213,15 +210,15 @@ export function Hero(): ReactElement {
         >
           ×
         </button>
-        <p className="dialog-brand">ATELIER ÉLAN</p>
+        <p className="dialog-brand">JEMS N JEWELS</p>
         <h2>
           {dialogContent === 'piece'
-            ? 'The emerald pendant.'
+            ? 'The diamond pendant.'
             : 'The art of becoming.'}
         </h2>
         <p>
           {dialogContent === 'piece'
-            ? 'An oval emerald. An open gold setting. A delicate chain. Follow the making of a signature, one considered detail at a time.'
+            ? 'An oval diamond. An open gold setting. A delicate chain. Follow the making of a signature, one considered detail at a time.'
             : 'A study in transformation, from the character of a loose stone to a piece made to be worn. Explore the stone, the setting, and the signature through the story.'}
         </p>
         <button

@@ -1,6 +1,6 @@
-# ATELIER ÉLAN
+# JEMS N JEWELS
 
-A Next.js / TypeScript recreation of the supplied jewellery hero. Scroll through a live Three.js emerald, an open gold setting, an assembled necklace, and a campaign portrait. This is an illustrative design study, not a functioning store.
+A Next.js / TypeScript recreation of the supplied jewellery hero. Scroll through a live Three.js diamond, an open gold setting, an assembled necklace, and a campaign portrait. This is an illustrative design study, not a functioning store.
 
 ## Architecture
 
@@ -27,3 +27,5 @@ Use a `codex/` feature branch and Conventional Commits. Keep changes within the 
 ## Reference and limitations
 
 The reference is a 6.109-second video filming a laptop. Only the website inside the screen is recreated. The user selected scroll-driven pinning and live 3D, accepting jewellery detail differences. Original 3D assets, font files, and photography were not supplied. The campaign photograph was generated for this project. Reduced-motion and WebGL-unavailable visitors receive the static portrait. The reference's original scrolling mechanics cannot be determined from the clip.
+
+The opening screen uses an animated Jems N Jewels wordmark while the first scene loads. It exits after the hero is ready and a short introduction, with a six-second maximum wait and a still wordmark for reduced-motion visitors.

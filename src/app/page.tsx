@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 
 import { Hero } from '@/features/hero';
 
-/** Renders the ATELIER ÉLAN landing page. */
+/** Renders the JEMS N JEWELS landing page. */
 export default function HomePage(): ReactElement {
   return <Hero />;
 }

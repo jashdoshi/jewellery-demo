@@ -1,4 +1,4 @@
-/** Rendering layer: constructs the faceted emerald and shared gold geometry. */
+/** Rendering layer: constructs the faceted diamond and shared gold geometry. */
 import {
   BufferGeometry,
   Float32BufferAttribute,
@@ -10,12 +10,12 @@ import {
   TorusGeometry,
 } from 'three';
 
-import { createEmeraldMaterial } from './emerald-material';
+import { createDiamondMaterial } from './diamond-material';
 
 const FACET_COUNT = 16;
 
 /** Builds an oval brilliant cut with a crown, girdle, and tapered pavilion. */
-export function createEmerald(): Mesh<BufferGeometry, ShaderMaterial> {
+export function createDiamond(): Mesh<BufferGeometry, ShaderMaterial> {
   const rings = [
     [0.55, 0.46],
     [1, 0.1],
@@ -53,7 +53,7 @@ export function createEmerald(): Mesh<BufferGeometry, ShaderMaterial> {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.computeVertexNormals();
-  return new Mesh(geometry, createEmeraldMaterial(geometry));
+  return new Mesh(geometry, createDiamondMaterial(geometry));
 }
 
 /** Creates an open oval basket and four polished prongs around the stone. */

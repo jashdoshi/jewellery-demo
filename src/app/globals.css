@@ -9,6 +9,7 @@
   --z-header: 10;
   --z-concierge: 20;
   --z-skip: 30;
+  --z-intro: 40;
 }
 * {
   box-sizing: border-box;
@@ -191,20 +192,6 @@ button:disabled {
 }
 .story:has(.portrait) .story-headings {
   mix-blend-mode: multiply;
-}
-.loading-state {
-  position: absolute;
-  inset: 46% 0 auto;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-.loading-state span {
-  display: block;
-  font-family: 'Times New Roman', serif;
-  margin-top: 14px;
-  letter-spacing: 0.1em;
-  font-size: 11px;
 }
 .story-navigation {
   position: absolute;
@@ -597,8 +584,7 @@ button:disabled {
   .jewellery-canvas,
   .story-navigation,
   .story-headings,
-  .scroll-prompt,
-  .loading-state {
+  .scroll-prompt {
     display: none;
   }
 }
@@ -611,4 +597,67 @@ button:disabled {
   text-decoration: underline;
   text-underline-offset: 4px;
   font-size: 13px;
+}
+
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background: var(--ivory);
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 550ms ease,
+    visibility 550ms;
+}
+.brand-intro--finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.brand-intro-wordmark {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: clamp(25px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+  animation: logo-arrive 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-intro-connector {
+  display: inline-block;
+  font-size: 0.62em;
+  vertical-align: 0.12em;
+  margin: 0 0.08em;
+  animation: logo-glint 1100ms ease-in-out both;
+}
+@keyframes logo-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+    letter-spacing: 0.13em;
+  }
+  65%,
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.055em;
+  }
+}
+@keyframes logo-glint {
+  0%,
+  25% {
+    opacity: 0.25;
+  }
+  65%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro-wordmark,
+  .brand-intro-connector {
+    animation: none;
+  }
 }
