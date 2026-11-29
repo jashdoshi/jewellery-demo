@@ -4,14 +4,14 @@ import { describe, it } from 'node:test';
 import { Vector3 } from 'three';
 import type { Vector4 } from 'three';
 
-import { createDiamond } from './jewellery';
+import { createEmerald } from './jewellery';
 
-describe('diamond geometry', () => {
+describe('emerald geometry', () => {
   it('keeps all vertices inside every optical boundary', () => {
-    const diamond = createDiamond();
-    const positions = diamond.geometry.getAttribute('position');
-    const planes = diamond.material.uniforms.uPlanes.value as Vector4[];
-    const planeCount = diamond.material.uniforms.uPlaneCount.value as number;
+    const emerald = createEmerald();
+    const positions = emerald.geometry.getAttribute('position');
+    const planes = emerald.material.uniforms.uPlanes.value as Vector4[];
+    const planeCount = emerald.material.uniforms.uPlaneCount.value as number;
     const point = new Vector3();
     let maximumOutsideDistance = 0;
 
@@ -29,7 +29,7 @@ describe('diamond geometry', () => {
       maximumOutsideDistance < 0.001,
       `Non-convex optical boundary: ${maximumOutsideDistance}`,
     );
-    diamond.geometry.dispose();
-    diamond.material.dispose();
+    emerald.geometry.dispose();
+    emerald.material.dispose();
   });
 });

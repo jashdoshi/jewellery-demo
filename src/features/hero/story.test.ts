@@ -13,7 +13,7 @@ describe('scroll narrative', () => {
     assert.deepEqual(positions, [0, 0, 0.5, 1, 1, 0]);
   });
   it('changes chapters exactly at their narrative boundaries', () => {
-    const positions = [0, 0.339, 0.34, 0.699, 0.7, 1];
+    const positions = [0, 0.279, 0.28, 0.779, 0.78, 1];
 
     const stages = positions.map(getStage);
 

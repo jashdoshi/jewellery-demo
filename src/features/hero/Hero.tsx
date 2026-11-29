@@ -1,9 +1,16 @@
 /** Presentation layer: accessible navigation for the scroll-driven jewellery story. */
 'use client';
 
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 
+import {
+  PORTRAIT_START,
+  PORTRAIT_END,
+  SCENE_EXIT_START,
+  SCENE_EXIT_END,
+} from './choreography';
 import { LoadingScreen } from './LoadingScreen';
 import { getStage, STORY_STAGES, transition } from './story';
 import { useJewelleryStory } from './use-jewellery-story';
@@ -14,7 +21,7 @@ export function Hero(): ReactElement {
   const canvasRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [hasStillImagery, setHasStillImagery] = useState(false);
-  const { progress, renderState } = useJewelleryStory(
+  const { progress, renderState, loadingProgress } = useJewelleryStory(
     sectionRef,
     canvasRef,
     hasStillImagery,
@@ -23,7 +30,7 @@ export function Hero(): ReactElement {
     'maison',
   );
   const stage = getStage(progress);
-  const portraitOpacity = transition(progress, 0.73, 0.85);
+  const portraitOpacity = transition(progress, PORTRAIT_START, PORTRAIT_END);
 
   function goToStage(index: number): void {
     const section = sectionRef.current;
@@ -51,18 +58,22 @@ export function Hero(): ReactElement {
   const isFallback = renderState === 'fallback';
   const stageStyle = {
     '--portrait-opacity': portraitOpacity,
-    '--scene-opacity': 1 - portraitOpacity,
+    '--scene-opacity':
+      1 - transition(progress, SCENE_EXIT_START, SCENE_EXIT_END),
   } as CSSProperties;
 
   return (
     <>
-      <LoadingScreen isReady={renderState !== 'loading'} />
+      <LoadingScreen
+        isReady={renderState !== 'loading'}
+        progress={loadingProgress}
+      />
       <a className="skip-link" href="#signature">
         Skip the animation
       </a>
       <header className="site-header">
         <nav className="desktop-navigation" aria-label="Main navigation">
-          <a href="#signature">Collection</a>
+          <Link href="/products/arc-band">Collection</Link>
           <button onClick={(): void => goToStage(1)}>Craft</button>
           <button onClick={(): void => goToStage(0)}>Stones</button>
           <button onClick={(): void => openDetails('maison')}>Maison</button>
@@ -97,7 +108,7 @@ export function Hero(): ReactElement {
               <span aria-hidden="true">/</span>
               <span>Collection</span>
               <span aria-hidden="true">/</span>
-              <span>The diamond</span>
+              <span>The emerald</span>
             </div>
             <div className="story-headings" aria-live="polite">
               {STORY_STAGES.map((item, index): ReactElement => (
@@ -123,8 +134,8 @@ export function Hero(): ReactElement {
               {/* A native image avoids a runtime image service in the static export. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/diamond-editorial.webp"
-                alt="An oval diamond in a four-prong gold setting, worn on a delicate gold necklace."
+                src="/images/emerald-editorial.webp"
+                alt="An oval emerald in a four-prong gold setting, worn on a delicate gold necklace."
                 width={1536}
                 height={1024}
                 fetchPriority="high"
@@ -171,19 +182,16 @@ export function Hero(): ReactElement {
               <span className="scroll-prompt">
                 Scroll to discover <span aria-hidden="true">↓</span>
               </span>
-              <span>Diamond · 18k gold</span>
+              <span>Emerald · 18k gold</span>
             </div>
           </div>
         </section>
         <section id="signature" className="signature-section">
           <p>JEMS N JEWELS</p>
           <h2>From stone to signature.</h2>
-          <button
-            className="text-button"
-            onClick={(): void => openDetails('piece')}
-          >
-            Discover the diamond pendant <span aria-hidden="true">+</span>
-          </button>
+          <Link className="text-button" href="/products/arc-band">
+            Explore the Arc Band <span aria-hidden="true">+</span>
+          </Link>
           <button className="replay-button" onClick={(): void => goToStage(0)}>
             Experience the story again
           </button>
@@ -213,12 +221,12 @@ export function Hero(): ReactElement {
         <p className="dialog-brand">JEMS N JEWELS</p>
         <h2>
           {dialogContent === 'piece'
-            ? 'The diamond pendant.'
+            ? 'The emerald pendant.'
             : 'The art of becoming.'}
         </h2>
         <p>
           {dialogContent === 'piece'
-            ? 'An oval diamond. An open gold setting. A delicate chain. Follow the making of a signature, one considered detail at a time.'
+            ? 'An oval emerald. An open gold setting. A delicate chain. Follow the making of a signature, one considered detail at a time.'
             : 'A study in transformation, from the character of a loose stone to a piece made to be worn. Explore the stone, the setting, and the signature through the story.'}
         </p>
         <button

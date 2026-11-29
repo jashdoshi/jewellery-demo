@@ -7,8 +7,12 @@ import type { RefObject } from 'react';
 import type { JewelleryScene } from './scene';
 import { clampUnit } from './story';
 
+const SCROLL_RESPONSE_MS = 90;
+const MAX_FRAME_DELTA_MS = 64;
+
 interface StoryState {
   readonly progress: number;
+  readonly loadingProgress: number;
   readonly renderState: 'loading' | 'ready' | 'fallback';
 }
 
@@ -19,6 +23,7 @@ export function useJewelleryStory(
   hasStillImagery: boolean,
 ): StoryState {
   const [progress, setProgress] = useState(0);
+  const [loadingProgress, setLoadingProgress] = useState(0);
   const [renderState, setRenderState] = useState<
     'loading' | 'ready' | 'fallback'
   >('loading');
@@ -31,10 +36,17 @@ export function useJewelleryStory(
     let frameId = 0;
     let currentProgress = 0;
     let targetProgress = 0;
+    let previousFrameTime: number | undefined;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function draw(): void {
-      currentProgress += (targetProgress - currentProgress) * 0.14;
+    function draw(frameTime: number): void {
+      const elapsed =
+        previousFrameTime === undefined
+          ? 16
+          : Math.min(frameTime - previousFrameTime, MAX_FRAME_DELTA_MS);
+      previousFrameTime = frameTime;
+      const damping = 1 - Math.exp(-elapsed / SCROLL_RESPONSE_MS);
+      currentProgress += (targetProgress - currentProgress) * damping;
       if (Math.abs(targetProgress - currentProgress) < 0.0001)
         currentProgress = targetProgress;
       scene?.update(currentProgress);
@@ -51,7 +63,10 @@ export function useJewelleryStory(
         (headerHeight - section.getBoundingClientRect().top) /
           Math.max(1, distance),
       );
-      if (!frameId) frameId = requestAnimationFrame(draw);
+      if (!frameId) {
+        previousFrameTime = undefined;
+        frameId = requestAnimationFrame(draw);
+      }
     }
     function handleResize(): void {
       scene?.resize();
@@ -59,18 +74,28 @@ export function useJewelleryStory(
     }
     async function initialize(): Promise<void> {
       try {
+        setLoadingProgress(0.15);
         if (media.matches || hasStillImagery) {
+          setLoadingProgress(1);
           setRenderState('fallback');
           return;
         }
         const { createJewelleryScene } = await import('./scene');
         if (isDisposed || !container || media.matches || hasStillImagery)
           return;
+        setLoadingProgress(0.55);
         scene = createJewelleryScene(container);
+        setLoadingProgress(0.9);
+        await document.fonts.ready;
+        if (isDisposed) return;
+        setLoadingProgress(1);
         setRenderState('ready');
         handleScroll();
       } catch (error: unknown) {
-        if (!isDisposed) setRenderState('fallback');
+        if (!isDisposed) {
+          setLoadingProgress(1);
+          setRenderState('fallback');
+        }
         // Native error reporting preserves diagnostics without a telemetry service.
         window.reportError?.(error);
       }
@@ -106,5 +131,5 @@ export function useJewelleryStory(
     };
   }, [sectionRef, canvasRef, hasStillImagery]);
 
-  return { progress, renderState };
+  return { progress, renderState, loadingProgress };
 }

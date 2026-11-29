@@ -1,6 +1,7 @@
-/** Rendering layer: constructs the faceted diamond and shared gold geometry. */
+/** Rendering layer: constructs the faceted emerald and shared gold geometry. */
 import {
   BufferGeometry,
+  CapsuleGeometry,
   Float32BufferAttribute,
   Group,
   Mesh,
@@ -10,12 +11,12 @@ import {
   TorusGeometry,
 } from 'three';
 
-import { createDiamondMaterial } from './diamond-material';
+import { createEmeraldMaterial } from './emerald-material';
 
 const FACET_COUNT = 16;
 
 /** Builds an oval brilliant cut with a crown, girdle, and tapered pavilion. */
-export function createDiamond(): Mesh<BufferGeometry, ShaderMaterial> {
+export function createEmerald(): Mesh<BufferGeometry, ShaderMaterial> {
   const rings = [
     [0.55, 0.46],
     [1, 0.1],
@@ -53,19 +54,19 @@ export function createDiamond(): Mesh<BufferGeometry, ShaderMaterial> {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.computeVertexNormals();
-  return new Mesh(geometry, createDiamondMaterial(geometry));
+  return new Mesh(geometry, createEmeraldMaterial(geometry));
 }
 
 /** Creates an open oval basket and four polished prongs around the stone. */
 export function createSetting(gold: MeshStandardMaterial): Group {
   const setting = new Group();
   for (const depth of [-0.05, -0.38]) {
-    const rim = new Mesh(new TorusGeometry(0.91, 0.045, 10, 64), gold);
+    const rim = new Mesh(new TorusGeometry(0.94, 0.032, 12, 64), gold);
     rim.scale.y = 1.32;
     rim.position.z = depth;
     setting.add(rim);
   }
-  const prongGeometry = new SphereGeometry(0.075, 12, 12);
+  const prongGeometry = new CapsuleGeometry(0.035, 0.38, 4, 10);
   for (const angle of [
     0.65,
     Math.PI - 0.65,
@@ -74,7 +75,12 @@ export function createSetting(gold: MeshStandardMaterial): Group {
   ]) {
     const prong = new Mesh(prongGeometry, gold);
     prong.position.set(Math.cos(angle) * 0.91, Math.sin(angle) * 1.23, 0.12);
-    prong.scale.set(1, 1.5, 3.4);
+    prong.rotation.x = Math.PI / 2;
+    prong.position.z = -0.08;
+    const tip = new Mesh(new SphereGeometry(0.055, 12, 12), gold);
+    tip.position.copy(prong.position);
+    tip.position.z = 0.15;
+    setting.add(tip);
     setting.add(prong);
   }
   const bail = new Mesh(new TorusGeometry(0.14, 0.038, 10, 32), gold);

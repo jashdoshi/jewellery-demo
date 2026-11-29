@@ -6,7 +6,6 @@ import {
   Color,
   DirectionalLight,
   Group,
-  InstancedMesh,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
@@ -15,16 +14,21 @@ import {
   PlaneGeometry,
   PMREMGenerator,
   Scene,
-  TorusGeometry,
   WebGLRenderer,
+  Vector3,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-import { createDiamond, createSetting } from './jewellery';
+import { createEmerald, createSetting } from './jewellery';
+import { createChain } from './chain';
+import { getScenePose } from './choreography';
 import { transition } from './story';
 
-const CHAIN_LINK_COUNT = 180;
 const MAX_PIXEL_RATIO = 1.75;
+const PORTRAIT_WIDTH = 1_536;
+const PORTRAIT_HEIGHT = 1_024;
+const PORTRAIT_GEM_CENTER_Y = 840;
+const PORTRAIT_GEM_HEIGHT = 130;
 
 export interface JewelleryScene {
   update: (progress: number) => void;
@@ -93,20 +97,54 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
     envMapIntensity: 0.85,
   });
   const assembly = new Group();
-  const diamond = createDiamond();
-  const setting = createSetting(gold);
-  assembly.add(diamond, setting);
+  const emerald = createEmerald();
+  const settingGold = gold.clone();
+  settingGold.transparent = true;
+  const setting = createSetting(settingGold);
+  assembly.add(emerald, setting);
   scene.add(assembly);
-  const chain = new InstancedMesh(
-    new TorusGeometry(0.062, 0.014, 7, 10),
-    gold,
-    CHAIN_LINK_COUNT,
-  );
-  chain.frustumCulled = false;
-  scene.add(chain);
-  const link = new Object3D();
+  const chain = createChain(gold);
+  assembly.add(chain);
   const shadow = createShadow();
   scene.add(shadow);
+
+  let photoPose = { scale: 0.53, y: -1.1 };
+
+  function alignToPhotograph(): void {
+    const portrait =
+      container.parentElement?.querySelector<HTMLElement>('.portrait');
+    const image = portrait?.querySelector('img');
+    if (!portrait || !image || container.clientHeight === 0) return;
+    const imageScale = Math.max(
+      portrait.clientWidth / PORTRAIT_WIDTH,
+      portrait.clientHeight / PORTRAIT_HEIGHT,
+    );
+    const objectPosition =
+      Number.parseFloat(getComputedStyle(image).objectPosition.split(' ')[1]) /
+      100;
+    const cropTop =
+      (PORTRAIT_HEIGHT * imageScale - portrait.clientHeight) * objectPosition;
+    const targetY =
+      portrait.offsetTop +
+      PORTRAIT_GEM_CENTER_Y * imageScale -
+      cropTop -
+      container.offsetTop;
+    const ray = new Vector3(0, 1 - (2 * targetY) / container.clientHeight, 0.5)
+      .unproject(camera)
+      .sub(camera.position)
+      .normalize();
+    const point = camera.position
+      .clone()
+      .addScaledVector(ray, -camera.position.z / ray.z);
+    const bottom = new Vector3(0, point.y - 1.32, 0).project(camera);
+    const top = new Vector3(0, point.y + 1.32, 0).project(camera);
+    const renderedHeight =
+      (Math.abs(top.y - bottom.y) * container.clientHeight) / 2;
+    photoPose = {
+      scale: (PORTRAIT_GEM_HEIGHT * imageScale) / renderedHeight,
+      y: point.y,
+    };
+  }
 
   function resize(): void {
     const { width, height } = container.getBoundingClientRect();
@@ -114,56 +152,35 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
     renderer.setSize(width, height);
     camera.aspect = width / height;
     camera.position.z = camera.aspect < 0.75 ? 15 : 12;
+    camera.lookAt(0, 0.15, 0);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    alignToPhotograph();
   }
 
   function update(progress: number): void {
-    const seated = transition(progress, 0.35, 0.5);
-    const necklace = transition(progress, 0.5, 0.71);
-    const sweep = transition(progress, 0.1, 0.3);
-    const scale = 1.45 - necklace * 0.94;
-    assembly.scale.setScalar(scale);
-    assembly.position.y = -necklace * 1.05;
-    diamond.position.y = (1 - seated) * transition(progress, 0.29, 0.38) * 1.25;
-    diamond.rotation.set(
-      (1 - seated) * 0.18,
-      (1 - seated) * (-0.65 + progress * 7.3),
-      (1 - seated) * -0.24,
+    const pose = getScenePose(progress);
+    const handoff = transition(progress, 0.82, 0.9);
+    assembly.scale.setScalar(
+      pose.scale + (photoPose.scale - pose.scale) * handoff,
     );
-    setting.visible = progress > 0.3;
-    setting.position.y = (1 - seated) * -1.7;
-    setting.rotation.x = (1 - seated) * 1.4;
-    chain.visible = progress > 0.1;
-    // O(n), bounded at 180 instances; all links share one geometry and material.
-    for (let index = 0; index < CHAIN_LINK_COUNT; index += 1) {
-      const fraction = index / (CHAIN_LINK_COUNT - 1);
-      const angle = fraction * Math.PI * 2;
-      const sweepX = fraction * 12 - 6 + (1 - sweep) * 12;
-      const sweepY =
-        Math.sin(fraction * Math.PI * 3 + progress * 5) * 0.8 + 0.6;
-      const necklaceX = Math.sin(angle) * 2.1;
-      const necklaceY = (1 - Math.cos(angle)) * 1.45 - 0.33;
-      link.position.set(
-        sweepX * (1 - necklace) + necklaceX * necklace,
-        sweepY * (1 - necklace) + necklaceY * necklace,
-        0.8 * (1 - necklace) - 0.12 * necklace,
-      );
-      link.rotation.set(
-        0,
-        index % 2 === 0 ? 0 : Math.PI / 2.6,
-        necklace * Math.atan2(-2.1 * Math.cos(angle), 1.45 * Math.sin(angle)),
-      );
-      link.scale.set(0.78, 1.15, 1);
-      link.updateMatrix();
-      chain.setMatrixAt(index, link.matrix);
-    }
-    chain.instanceMatrix.needsUpdate = true;
-    shadow.material.opacity = 1 - necklace;
-    shadow.scale.x = 1 - necklace * 0.4;
+    assembly.position.y =
+      pose.assemblyY + (photoPose.y - pose.assemblyY) * handoff;
+    emerald.position.y = pose.stoneY;
+    emerald.rotation.set(
+      0.1 * (1 - Math.min(progress / 0.36, 1)),
+      pose.stoneRotationY,
+      pose.stoneRotationZ,
+    );
+    setting.position.set(0, pose.settingY, pose.settingZ);
+    settingGold.opacity = pose.settingOpacity;
+    setting.visible = pose.settingOpacity > 0;
+    chain.count = pose.chainCount;
+    shadow.material.opacity = pose.shadowOpacity;
     scene.updateMatrixWorld(true);
-    diamond.material.uniforms.uCameraLocal.value.copy(camera.position);
-    diamond.worldToLocal(diamond.material.uniforms.uCameraLocal.value);
-    diamond.material.uniforms.uWorldMatrix.value.copy(diamond.matrixWorld);
+    emerald.material.uniforms.uCameraLocal.value.copy(camera.position);
+    emerald.worldToLocal(emerald.material.uniforms.uCameraLocal.value);
+    emerald.material.uniforms.uWorldMatrix.value.copy(emerald.matrixWorld);
     renderer.render(scene, camera);
   }
 

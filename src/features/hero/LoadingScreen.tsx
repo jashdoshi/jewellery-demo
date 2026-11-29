@@ -1,7 +1,7 @@
-/** Presentation layer: introduces the wordmark while the first scene initializes. */
+/** Presentation layer: introduces the emblem while the first scene initializes. */
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { ReactElement } from 'react';
 
 const LOGO_INTRO_DURATION_MS = 1_200;
@@ -9,10 +9,15 @@ const MAX_LOADING_DURATION_MS = 6_000;
 
 interface LoadingScreenProps {
   readonly isReady: boolean;
+  readonly progress: number;
 }
 
-/** Shows one wordmark animation, with a bounded wait and reduced-motion support. */
-export function LoadingScreen({ isReady }: LoadingScreenProps): ReactElement {
+/** Fills a jewellery emblem as actual scene initialization advances, with a bounded wait and reduced-motion support. */
+export function LoadingScreen({
+  isReady,
+  progress,
+}: LoadingScreenProps): ReactElement {
+  const maskId = useId();
   const [hasIntroFinished, setHasIntroFinished] = useState(false);
   const [hasWaitExpired, setHasWaitExpired] = useState(false);
   const isActive = !hasWaitExpired && (!isReady || !hasIntroFinished);
@@ -51,9 +56,42 @@ export function LoadingScreen({ isReady }: LoadingScreenProps): ReactElement {
       aria-label="Loading Jems N Jewels"
       aria-hidden={!isActive}
     >
-      <span className="brand-intro-wordmark" aria-hidden="true">
-        JEMS <span className="brand-intro-connector">N</span> JEWELS
-      </span>
+      <svg
+        className="brand-intro-emblem"
+        viewBox="0 0 100 112"
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={maskId}>
+            <rect
+              className="emblem-fill-mask"
+              x="0"
+              width="100"
+              y={112 * (1 - progress)}
+              height={112 * progress}
+            />
+          </clipPath>
+        </defs>
+        <g
+          className="emblem-outline"
+          fill="none"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        >
+          <path d="M27 24 36 12H64L73 24 50 48Z M27 24H73 M36 12 43 24 50 48 57 24 64 12" />
+          <path d="M41 44A25 25 0 1 0 60 44 M59 44A25 25 0 1 1 40 44" />
+        </g>
+        <g
+          clipPath={`url(#${maskId})`}
+          className="emblem-filled"
+          fill="none"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        >
+          <path d="M27 24 36 12H64L73 24 50 48Z M27 24H73 M36 12 43 24 50 48 57 24 64 12" />
+          <path d="M41 44A25 25 0 1 0 60 44 M59 44A25 25 0 1 1 40 44" />
+        </g>
+      </svg>
       <noscript>
         <style>{'.brand-intro { display: none; }'}</style>
       </noscript>

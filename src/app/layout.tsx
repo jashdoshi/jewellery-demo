@@ -7,7 +7,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'JEMS N JEWELS — From Stone to Signature',
   description:
-    'An diamond, transformed. Discover a scroll-driven journey from loose gemstone to a signature gold necklace.',
+    'An emerald, transformed. Discover a scroll-driven journey from loose gemstone to a signature gold necklace.',
 };
 
 /** Wraps every route in the semantic document shell. */
