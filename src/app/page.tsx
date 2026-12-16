@@ -1,9 +1,9 @@
-/** Landing route: composes the jewellery narrative through its public feature API. */
+/** Landing route: the Araaha Jewels homepage. The original emerald story stays in src/features/hero. */
 import type { ReactElement } from 'react';
 
-import { Hero } from '@/features/hero';
+import { Home } from '@/features/home';
 
-/** Renders the JEMS N JEWELS landing page. */
+/** Renders the Araaha Jewels homepage. */
 export default function HomePage(): ReactElement {
-  return <Hero />;
+  return <Home />;
 }

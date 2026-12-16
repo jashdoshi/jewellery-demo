@@ -5,9 +5,9 @@ import type { ReactElement, ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'JEMS N JEWELS — From Stone to Signature',
+  title: 'Araaha Jewels | Fine jewellery, five generations in the making',
   description:
-    'An emerald, transformed. Discover a scroll-driven journey from loose gemstone to a signature gold necklace.',
+    'Gold, silver and lab-grown diamond jewellery from the house of Soni Ladhubhai Jewellers, Mumbai. Hallmarked, certified and priced line by line.',
 };
 
 /** Wraps every route in the semantic document shell. */

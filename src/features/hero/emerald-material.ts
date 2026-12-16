@@ -2,12 +2,21 @@
 import { Matrix4, ShaderMaterial, Vector3, Vector4 } from 'three';
 import type { BufferGeometry } from 'three';
 
+import { EMERALD_LOOK } from './gem-looks';
+import type { GemLook } from './gem-looks';
+
 const MAX_FACET_PLANES = 80;
+
+function vec3(values: readonly [number, number, number]): string {
+  return `vec3(${values.map((value: number): string => value.toFixed(3)).join(', ')})`;
+}
 
 /** Creates a bounded, eight-bounce crystal shader from the gemstone's facet planes. */
 export function createEmeraldMaterial(
   geometry: BufferGeometry,
+  look: GemLook = EMERALD_LOOK,
 ): ShaderMaterial {
+  const ior = look.ior.toFixed(3);
   const positions = geometry.getAttribute('position');
   const normals = geometry.getAttribute('normal');
   const planes: Vector4[] = [];
@@ -68,7 +77,7 @@ export function createEmeraldMaterial(
         vec3 incoming = normalize(vPosition - uCameraLocal);
         float fresnel = 0.055 + 0.945 * pow(1.0 - max(0.0, dot(-incoming, normal)), 5.0);
         vec3 reflected = studio(reflect(incoming, normal));
-        vec3 direction = refract(incoming, normal, 1.0 / 1.58);
+        vec3 direction = refract(incoming, normal, 1.0 / ${ior});
         vec3 origin = vPosition + direction * 0.002;
         vec3 transmitted = studio(direction) * 0.3;
         float distanceTravelled = 0.0;
@@ -92,7 +101,7 @@ export function createEmeraldMaterial(
           if (nearest > 999.0) break;
           distanceTravelled += nearest;
           origin += direction * nearest;
-          vec3 escaped = refract(direction, -exitNormal, 1.58);
+          vec3 escaped = refract(direction, -exitNormal, ${ior});
           if (dot(escaped, escaped) > 0.01) {
             transmitted = studio(escaped);
             hasEscaped = true;
@@ -102,11 +111,11 @@ export function createEmeraldMaterial(
           origin += direction * 0.002;
         }
         if (!hasEscaped) transmitted = studio(direction) * 0.65;
-        vec3 absorption = exp(-vec3(2.4, 0.1, 0.2) * distanceTravelled);
-        vec3 body = transmitted * absorption * vec3(0.12, 0.82, 0.65);
-        vec3 color = mix(body, reflected * vec3(0.6, 0.95, 0.9), fresnel);
+        vec3 absorption = exp(-${vec3(look.absorption)} * distanceTravelled);
+        vec3 body = transmitted * absorption * ${vec3(look.body)};
+        vec3 color = mix(body, reflected * ${vec3(look.reflection)}, fresnel);
         float polish = pow(max(0.0, dot(reflect(incoming, normal), normalize(vec3(-0.8, 0.7, 1.0)))), 80.0);
-        color += vec3(0.001, 0.018, 0.013) + vec3(1.4) * polish;
+        color += ${vec3(look.floor)} + vec3(1.4) * polish;
         gl_FragColor = vec4(color, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

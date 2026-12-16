@@ -12,11 +12,15 @@ import {
 } from 'three';
 
 import { createEmeraldMaterial } from './emerald-material';
+import { EMERALD_LOOK } from './gem-looks';
+import type { GemLook } from './gem-looks';
 
 const FACET_COUNT = 16;
 
 /** Builds an oval brilliant cut with a crown, girdle, and tapered pavilion. */
-export function createEmerald(): Mesh<BufferGeometry, ShaderMaterial> {
+export function createEmerald(
+  look: GemLook = EMERALD_LOOK,
+): Mesh<BufferGeometry, ShaderMaterial> {
   const rings = [
     [0.55, 0.46],
     [1, 0.1],
@@ -54,7 +58,7 @@ export function createEmerald(): Mesh<BufferGeometry, ShaderMaterial> {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.computeVertexNormals();
-  return new Mesh(geometry, createEmeraldMaterial(geometry));
+  return new Mesh(geometry, createEmeraldMaterial(geometry, look));
 }
 
 /** Creates an open oval basket and four polished prongs around the stone. */

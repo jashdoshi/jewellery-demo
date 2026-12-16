@@ -21,6 +21,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 import { createEmerald, createSetting } from './jewellery';
 import { createChain } from './chain';
+import type { GemLook } from './gem-looks';
 import { getScenePose } from './choreography';
 import { transition } from './story';
 
@@ -29,6 +30,12 @@ const PORTRAIT_WIDTH = 1_536;
 const PORTRAIT_HEIGHT = 1_024;
 const PORTRAIT_GEM_CENTER_Y = 840;
 const PORTRAIT_GEM_HEIGHT = 130;
+
+/** Lets another page reuse the story with its own stone and photograph. */
+export interface JewellerySceneOptions {
+  readonly look?: GemLook;
+  readonly portraitSelector?: string;
+}
 
 export interface JewelleryScene {
   update: (progress: number) => void;
@@ -61,7 +68,10 @@ function createShadow(): Mesh<PlaneGeometry, MeshBasicMaterial> {
 }
 
 /** Creates a disposable scene; renderer failures are handled by the UI boundary. */
-export function createJewelleryScene(container: HTMLElement): JewelleryScene {
+export function createJewelleryScene(
+  container: HTMLElement,
+  options: JewellerySceneOptions = {},
+): JewelleryScene {
   const renderer = new WebGLRenderer({
     antialias: true,
     alpha: true,
@@ -97,7 +107,7 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
     envMapIntensity: 0.85,
   });
   const assembly = new Group();
-  const emerald = createEmerald();
+  const emerald = createEmerald(options.look);
   const settingGold = gold.clone();
   settingGold.transparent = true;
   const setting = createSetting(settingGold);
@@ -111,8 +121,9 @@ export function createJewelleryScene(container: HTMLElement): JewelleryScene {
   let photoPose = { scale: 0.53, y: -1.1 };
 
   function alignToPhotograph(): void {
-    const portrait =
-      container.parentElement?.querySelector<HTMLElement>('.portrait');
+    const portrait = container.parentElement?.querySelector<HTMLElement>(
+      options.portraitSelector ?? '.portrait',
+    );
     const image = portrait?.querySelector('img');
     if (!portrait || !image || container.clientHeight === 0) return;
     const imageScale = Math.max(

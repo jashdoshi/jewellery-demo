@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
 
-import type { JewelleryScene } from './scene';
+import type { JewelleryScene, JewellerySceneOptions } from './scene';
 import { clampUnit } from './story';
 
 const SCROLL_RESPONSE_MS = 90;
@@ -21,6 +21,7 @@ export function useJewelleryStory(
   sectionRef: RefObject<HTMLElement | null>,
   canvasRef: RefObject<HTMLDivElement | null>,
   hasStillImagery: boolean,
+  options?: JewellerySceneOptions,
 ): StoryState {
   const [progress, setProgress] = useState(0);
   const [loadingProgress, setLoadingProgress] = useState(0);
@@ -84,7 +85,7 @@ export function useJewelleryStory(
         if (isDisposed || !container || media.matches || hasStillImagery)
           return;
         setLoadingProgress(0.55);
-        scene = createJewelleryScene(container);
+        scene = createJewelleryScene(container, options);
         setLoadingProgress(0.9);
         await document.fonts.ready;
         if (isDisposed) return;
@@ -129,7 +130,7 @@ export function useJewelleryStory(
         true,
       );
     };
-  }, [sectionRef, canvasRef, hasStillImagery]);
+  }, [sectionRef, canvasRef, hasStillImagery, options]);
 
   return { progress, renderState, loadingProgress };
 }
