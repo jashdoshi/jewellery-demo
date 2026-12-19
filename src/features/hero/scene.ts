@@ -80,7 +80,7 @@ export function createJewelleryScene(
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor('#f4f1e9', 0);
+  renderer.setClearColor('#f8eee1', 0);
   container.appendChild(renderer.domElement);
   const scene = new Scene();
   const camera = new PerspectiveCamera(31, 1, 0.1, 60);
@@ -208,7 +208,7 @@ export function createJewelleryScene(
     shadow.material.map?.dispose();
     environmentTarget.dispose();
     scene.environment = null;
-    scene.background = new Color('#f4f1e9');
+    scene.background = new Color('#f8eee1');
     renderer.dispose();
     renderer.domElement.remove();
   }

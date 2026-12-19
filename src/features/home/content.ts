@@ -1,43 +1,5 @@
 /** Content layer: Araaha homepage copy, drawn from the client's brand-story form (16 Dec 2026). */
 
-export const PALETTES = [
-  { id: 'ivory', label: 'Ivory & gold' },
-  { id: 'green', label: 'Green & gold' },
-  { id: 'maroon', label: 'Maroon & beige' },
-] as const;
-
-export type PaletteId = (typeof PALETTES)[number]['id'];
-
-/** The second header row, set in capitals as in the reference. `menu` opens the full-width shop panel. */
-export const NAV_LINKS = [
-  { label: 'Shop', href: '#shop', menu: true },
-  { label: 'Gold', href: '#shop', menu: false },
-  { label: 'Silver', href: '#everyday', menu: false },
-  { label: 'Lab-grown', href: '#lab-grown', menu: false },
-  { label: 'Custom', href: '#custom', menu: false },
-] as const;
-
-/** The shop panel: one column per family, built from the category notes. */
-export const SHOP_MENU = [
-  { title: 'Rings', links: ['Bands', 'Solitaires', 'Stackables', 'All rings'] },
-  { title: 'Earrings', links: ['Studs', 'Drops', 'Hoops', 'All earrings'] },
-  {
-    title: 'Wristwear',
-    links: ['Chains', 'Cuffs', 'Tennis', 'Bangles', 'All wristwear'],
-  },
-  {
-    title: 'Necklace',
-    links: ['Pendants', 'Fine chains', 'Layered chains', 'All necklaces'],
-  },
-] as const;
-
-export const SHOP_MENU_EXTRAS = [
-  'Gold',
-  'Silver',
-  'Lab-grown diamonds',
-  'Custom pieces',
-] as const;
-
 export const NAME_PARTS = [
   {
     mark: 'raah',
@@ -46,8 +8,8 @@ export const NAME_PARTS = [
     body: 'In Hindi, raah means path. Araaha is the path this family is taking next.',
   },
   {
-    mark: 'Ra · ra',
-    script: 'Rajendra · Ladhuramji',
+    mark: 'Ra + ra',
+    script: 'Rajendra and Ladhuramji',
     meaning: 'The family',
     body: 'The name carries letters from a father and a grandfather who built this house.',
   },
@@ -66,34 +28,6 @@ export const CATEGORIES = [
   { label: 'Bracelets', note: 'Chains, cuffs, tennis' },
   { label: 'Chains', note: 'Fine and layered' },
   { label: 'Bangles', note: 'Gold and silver' },
-] as const;
-
-/** Sample pieces for layout only. Real products and live prices come later. */
-export const SAMPLE_PIECES = [
-  {
-    name: 'The Arc Band',
-    metal: '18KT yellow gold',
-    price: 'Live price',
-    image: '/images/arc-band-yellow.webp',
-  },
-  {
-    name: 'The Arc Band',
-    metal: '18KT rose gold',
-    price: 'Live price',
-    image: '/images/arc-band-rose.webp',
-  },
-  {
-    name: 'The Arc Band',
-    metal: '18KT white gold',
-    price: 'Live price',
-    image: '/images/arc-band-white.webp',
-  },
-  {
-    name: 'Oval Solitaire Pendant',
-    metal: 'Lab-grown diamond · 18KT',
-    price: 'Live price',
-    image: '/images/diamond-editorial.webp',
-  },
 ] as const;
 
 export const LINEAGE = [
@@ -144,7 +78,7 @@ export const PROMISES = [
   },
   {
     title: 'Until you’re happy',
-    body: 'We don’t give up on a customer until they’re fully satisfied. Ask the families who have come back for 30 years.',
+    body: 'We don’t give up on a customer until they’re fully satisfied. Ask the families who keep coming back.',
   },
 ] as const;
 

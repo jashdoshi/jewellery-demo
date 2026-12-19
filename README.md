@@ -5,20 +5,20 @@ A Next.js / TypeScript recreation of the supplied jewellery hero. Scroll through
 ## Architecture
 
 - `src/app`: document metadata, landing route, responsive visual tokens and styling.
-- `src/features/hero`: public `Hero` component, pure scroll mapping, geometry construction, and a disposable WebGL adapter. No backend, database, account, or checkout is required.
+- `src/features/hero`: public `Hero` component, pure scroll mapping, geometry construction, and a disposable WebGL adapter. The commerce backend (Shopify, live pricing, orders, messages) lives in `src/server` and `src/app/api`; see `docs/backend.md`.
 - `public/images`: a generated campaign photograph. The 3D jewellery is built procedurally.
 
 ## Setup and local development
 
-Use Node.js 22+ and npm. Run `npm ci`, then `npm run dev`. Open the local URL printed by Next.js. No environment variables are needed; see `.env.example`.
+Use Node.js 22+ and npm. Run `npm ci`, then `npm run dev`. Open the local URL printed by Next.js. The storefront runs without environment variables; each backend service switches on when its keys in `.env.example` are set.
 
 ## Validation
 
-`npm test` checks scroll boundaries and reversible transitions. `npm run typecheck`, `npm run lint`, and `npm run format:check` validate source. `npm run build` produces the static `out` directory. Browser checks cover desktop, mobile, chapter navigation, reverse scrolling, dialogs, and reduced motion.
+`npm test` checks scroll boundaries and reversible transitions. `npm run typecheck`, `npm run lint`, and `npm run format:check` validate source. `npm run build` produces the server build. Browser checks cover desktop, mobile, chapter navigation, reverse scrolling, dialogs, and reduced motion.
 
 ## Deployment
 
-The application uses Next.js static export. Serve `out` using any static host; Next.js server features are intentionally unused. Sites identity and static output live in `.openai/hosting.json`. Development uses the Next.js dev server; production uses the generated static files. Never deploy `node_modules` or `.next` as the static root.
+The application is a server-rendered Next.js app on Vercel: API routes, webhooks and scheduled jobs need the server, so static export is off.
 
 ## Contributing
 
@@ -42,6 +42,6 @@ The hero now seats the emerald before revealing the chain. The chain grows symme
 
 Import `jashdoshi/jewellery-demo` with Root Directory set to the repository root (`.`), where `package.json` and `vercel.json` live. The application is already at the GitHub repository root; do not set this to `atelier-elan`, `src`, or `public`.
 
-The committed `vercel.json` explicitly selects the Next.js framework, runs `npm run build`, and resets the Output Directory to automatic detection. Keep the dashboard Output Directory override disabled; do not select `public`, which contains images but no application pages. Next.js handles the static export and its route metadata. Redeploy after changing dashboard settings or importing the configuration commit.
+The committed `vercel.json` explicitly selects the Next.js framework, runs `npm run build`, and resets the Output Directory to automatic detection. Keep the dashboard Output Directory override disabled; do not select `public`, which contains images but no application pages. Next.js handles the build and its route metadata. Redeploy after changing dashboard settings or importing the configuration commit.
 
 If images load but `/` and `/products/arc-band` return Vercel `NOT_FOUND`, verify the root directory and that the latest deployment includes `vercel.json` before debugging the hero animation.

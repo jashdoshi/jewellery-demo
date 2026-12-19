@@ -2,5 +2,24 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run build",
-  "outputDirectory": null
+  "outputDirectory": null,
+  "schedules": {
+    "refresh-rates": {
+      "schedule": "0 10,16 * * *",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/jobs/rates",
+      "requestMethod": "GET"
+    },
+    "cart-reminders": {
+      "schedule": "0 * * * *",
+      "path": "/api/jobs/cart-reminders",
+      "requestMethod": "GET"
+    },
+    "daily-backup": {
+      "schedule": "30 2 * * *",
+      "timezone": "Asia/Kolkata",
+      "path": "/api/jobs/backup",
+      "requestMethod": "GET"
+    }
+  }
 }

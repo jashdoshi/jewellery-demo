@@ -59,6 +59,8 @@ export function useFilm(
         (target - current) * (1 - Math.exp(-elapsed / SCROLL_RESPONSE_MS));
       if (Math.abs(target - current) < 0.0005) current = target;
       viewport.style.setProperty('--p', current.toFixed(4));
+      viewport.dataset.started = String(current > 0.08);
+      viewport.dataset.landed = String(current > 0.86);
       seek();
       frameId = current === target ? 0 : requestAnimationFrame(tick);
     }
