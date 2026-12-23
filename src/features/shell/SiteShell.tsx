@@ -5,13 +5,16 @@ import { useMemo, useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 
 import { BagDrawer } from './BagDrawer';
-import { serif, sans } from './fonts';
+import { sans, wordmark } from './fonts';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { SearchPanel } from './SearchPanel';
 import { ShellContext } from './shell-context';
 import '../home/home.css';
 import './shop.css';
+import '../shop/listing.css';
+import './footer.css';
+import './type.css';
 
 export function SiteShell({
   children,
@@ -31,7 +34,7 @@ export function SiteShell({
   );
   return (
     <ShellContext.Provider value={controls}>
-      <div className={`ah ${serif.variable} ${sans.variable}`}>
+      <div className={`ah ${wordmark.variable} ${sans.variable}`}>
         <a className="ah-skip" href="#main">
           Skip to content
         </a>

@@ -37,6 +37,7 @@ export default async function CollectionPage({
     <SiteShell>
       <CollectionView
         listing={listing}
+        collection={handle}
         nextHref={listing.nextCursor ? `/collections/${handle}?${next}` : null}
       />
     </SiteShell>

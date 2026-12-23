@@ -1,0 +1,333 @@
+/* Shop listings, after jessicamccormack.com: a centred title, one line of text controls, tall tiles and a lot of air. Type styles live in shell/type.css. */
+.ah {
+  --shop-pad: clamp(16px, 2.8vw, 40px);
+  --shop-gap: clamp(12px, 2.8vw, 40px);
+}
+.ah-collection {
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 88px var(--shop-pad) 128px;
+}
+.ah-collection-head {
+  max-width: 640px;
+  margin: 0 auto 88px;
+  text-align: center;
+}
+.ah .ah-collection-head h1 {
+  text-wrap: balance;
+}
+.ah-collection-head p {
+  margin-top: 16px;
+}
+
+/* Controls */
+.ah-controls {
+  margin-bottom: 24px;
+}
+.ah-controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px 24px;
+}
+.ah-view,
+.ah-categories {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ah-view {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ah-view legend {
+  float: left;
+  padding: 0;
+  color: var(--muted);
+}
+.ah-view label {
+  position: relative;
+  cursor: pointer;
+}
+.ah-view input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ah-view-narrow {
+  display: none;
+}
+.ah-view span,
+.ah .ah-categories button,
+.ah .ah-controls-toggle {
+  padding: 6px 0;
+  background: none;
+  text-underline-offset: 6px;
+  white-space: nowrap;
+}
+.ah-view input:checked ~ span,
+.ah-view label:hover span,
+.ah .ah-categories button:is(:hover, [aria-pressed='true']),
+.ah .ah-controls-toggle:is(:hover, [aria-expanded='true']) {
+  text-decoration: underline;
+}
+.ah-view input:focus-visible ~ span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ah-controls-toggle {
+  grid-column: 3;
+  justify-self: end;
+}
+.ah-controls-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 32px;
+  padding-top: 16px;
+}
+.ah-controls-panel[hidden] {
+  display: none;
+}
+.ah .ah-controls-panel .ah-dropdown-button {
+  padding: 0;
+  border: 0;
+}
+.ah-controls-panel .ah-dropdown-list {
+  right: 0;
+  left: auto;
+}
+.ah-controls-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+/* Grid */
+.ah-grid {
+  /* The caption under a photograph; films stop level with the photographs beside them. */
+  --caption: 60px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 88px var(--shop-gap);
+}
+.ah-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0 112px;
+  text-align: center;
+}
+.ah-collection .ah-center {
+  margin-top: 88px;
+}
+.ah-collection .ah-note {
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Product tile */
+.ah-product-tile {
+  position: relative;
+}
+.ah-product-tile-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  text-decoration: none;
+}
+.ah-product-tile-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.ah-product-tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ah-product-tile-name {
+  text-wrap: balance;
+}
+.ah-product-tile-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration-medium) var(--ease);
+}
+.ah-product-tile-link:hover .ah-product-tile-hover {
+  opacity: 1;
+}
+.ah-product-tile-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 8px;
+  background: var(--bg);
+}
+.ah-product-tile-price {
+  color: var(--muted);
+}
+.ah-product-tile .ah-heart {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+/* With a mouse the heart waits until it is wanted. */
+@media (hover: hover) {
+  .ah-product-tile .ah-heart:not([aria-pressed='true']) {
+    opacity: 0;
+  }
+  .ah-product-tile:is(:hover, :focus-within) .ah-heart {
+    opacity: 1;
+  }
+}
+.ah-tile-placeholder {
+  aspect-ratio: 3 / 4;
+  background: var(--surface);
+}
+.ah-pieces .ah-product-tile {
+  align-self: start;
+}
+
+/* Films */
+.ah-film-tile {
+  position: relative;
+  grid-column: span 2;
+  margin-bottom: var(--caption);
+  overflow: hidden;
+  background: var(--surface);
+}
+.ah-film-tile--tall {
+  grid-row: span 2;
+}
+.ah-film-tile.is-right {
+  grid-column: 3 / span 2;
+}
+.ah-grid .ah-film-tile--band {
+  grid-column: 1 / -1;
+  aspect-ratio: 2.1;
+  margin-bottom: 0;
+}
+.ah-film-tile-link {
+  position: absolute;
+  inset: 0;
+  color: var(--on-image) !important;
+  text-decoration: none;
+}
+.ah-film-tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ah-film-tile-copy {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 96px 72px 28px 28px;
+  background: linear-gradient(transparent, rgb(30 8 6 / 0.62));
+}
+.ah-film-tile-action {
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+}
+.ah .ah-film-tile-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-image);
+}
+.ah-film-tile-toggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.ah-film-tile :is(a, button):focus-visible {
+  outline-color: var(--on-image);
+  outline-offset: -6px;
+}
+
+/* The larger view */
+.ah-collection:has(.ah-view-large:checked) .ah-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ah-collection:has(.ah-view-large:checked) .ah-film-tile {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  aspect-ratio: 2.1;
+  margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+  .ah-controls-row {
+    grid-template-columns: 1fr auto;
+  }
+  .ah-controls-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ah-categories {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+@media (max-width: 760px) {
+  .ah-collection {
+    padding: 56px var(--shop-pad) 88px;
+  }
+  .ah-collection-head {
+    margin-bottom: 56px;
+  }
+  .ah-view-wide {
+    display: none;
+  }
+  .ah-view-narrow {
+    display: inline;
+  }
+  .ah-view span,
+  .ah .ah-categories button,
+  .ah .ah-controls-toggle {
+    padding: 11px 0;
+  }
+  .ah-grid,
+  .ah-collection:has(.ah-view-large:checked) .ah-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 56px;
+  }
+  .ah-collection:has(.ah-view-large:checked) .ah-product-tile {
+    grid-column: 1 / -1;
+  }
+  .ah-grid .ah-film-tile,
+  .ah-collection:has(.ah-view-large:checked) .ah-film-tile {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0;
+  }
+  .ah-film-tile-copy {
+    padding-left: 20px;
+  }
+}

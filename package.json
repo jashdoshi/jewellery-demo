@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --conditions=react-server --import tsx --test src/features/hero/*.test.ts src/features/product/*.test.ts src/features/pricing/*.test.ts src/features/catalog/*.test.ts src/server/rates/*.test.ts",
+    "test": "node --conditions=react-server --import tsx --test src/features/hero/*.test.ts src/features/product/*.test.ts src/features/pricing/*.test.ts src/features/catalog/*.test.ts src/features/shop/*.test.ts src/server/rates/*.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "node scripts/prepare.mjs",

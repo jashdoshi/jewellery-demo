@@ -1,24 +1,32 @@
-/* Hallmark · built: the project · redesign: polish · genre: editorial · theme: brand (Araaha cream and berry from the logo, Bodoni Moda and Inter)
-   critique: a quiet ivory shop where the film and the photographs carry the colour; chrome stays ink on cream, one berry accent
+/* Hallmark · built: the project · redesign: polish · genre: editorial · theme: brand (light ivory, a beige band, deep red footer and buttons, berry kept for the logo, Jost, with a Bodoni Moda wordmark)
+   critique: a quiet ivory shop where the film and the photographs carry the colour; chrome stays ink on ivory, one red accent
    answered: 9 · the wordmark keeps its capitals; it is the logo, not a label */
 
 /* Tokens. Colour and type from the Araaha brand; the spacing steps and motion curve follow Meta's Astryx system (4px base, one standard ease). */
 :root {
-  --bg: #f8eee1;
-  --surface: #fcf7ef;
-  --ink: #24181a;
-  --muted: #6e5f5c;
-  --line: rgb(36 24 26 / 0.12);
-  /* The berry of the Araaha logo: the wordmark, primary buttons, selection and focus. --accent-deep is its hover. */
-  --accent: #a3274a;
-  --accent-deep: #7c1a36;
+  --bg: #fffdf9;
+  --surface: #faf5ec;
+  /* The old page beige, kept for one or two full-width bands. */
+  --band: #f8eee1;
+  --ink: #1c1f1d;
+  --muted: #565c57;
+  --line: rgb(28 31 29 / 0.12);
+  /* Edges of things you can press or type in: at least 3:1 on every ground. */
+  --line-control: #858a86;
+  /* The berry of the Araaha logo: the wordmark only. */
+  --logo: #a3274a;
+  /* Red for primary buttons, selection and focus. --accent-deep is its hover. */
+  --accent: #8c111c;
+  --accent-deep: #620d14;
   --on-accent: #fcf4ea;
   --on-image: #fcf7ef;
-  --deep: #2a1219;
-  --on-deep: #f3e6da;
-  --on-deep-muted: rgb(243 230 218 / 0.7);
-  --on-deep-line: rgb(243 230 218 / 0.14);
-  --scrim: rgb(34 14 20 / 0.62);
+  --deep: var(--accent);
+  /* The giant footer wordmark: only just lighter than its ground. */
+  --deep-relief: #9c1c28;
+  --on-deep: #f5efe4;
+  --on-deep-muted: rgb(245 239 228 / 0.76);
+  --on-deep-line: rgb(245 239 228 / 0.18);
+  --scrim: rgb(14 24 19 / 0.78);
   --danger: #8f2d22;
   --success: #3f6b4a;
   --metal-yellow: #d4b26a;
@@ -67,26 +75,6 @@ body {
   color: var(--ink);
   font-family: system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-/* Bodoni Moda's largest optical sizes thin its hairlines to almost nothing on screen; a mid size keeps the contrast and the strokes. */
-.ah h1,
-.ah h2,
-.ah h3,
-.ah-logo,
-.ah-footer-logo,
-.ah-film-headline,
-.ah-story-when,
-.ah-story-close > p,
-.ah-name-mark,
-.ah-name-close,
-.ah-tile-label,
-.ah-invite-title,
-.ah-mega-feature span,
-.ah-bag-empty-title,
-.ah-bag-suggestions span,
-.ah-bag-total,
-.ah-points-figure {
-  font-variation-settings: 'opsz' 12;
 }
 h1,
 h2,

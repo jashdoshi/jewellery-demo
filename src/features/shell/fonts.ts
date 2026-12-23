@@ -1,10 +1,9 @@
-/** Type: Bodoni Moda, a high-contrast didone in the tradition of fine-jewellery houses, for headings and the wordmark; Inter for everything else. */
-import { Bodoni_Moda, Inter } from 'next/font/google';
+/** Type: Jost, an open geometric sans in the Futura tradition, sets every word on the storefront. Bodoni Moda draws the araaha wordmark only. The styles live in type.css. */
+import { Bodoni_Moda, Jost } from 'next/font/google';
 
-// Its optical-size axis thins the hairlines on large headings and sturdies them on small ones.
-export const serif = Bodoni_Moda({
+export const wordmark = Bodoni_Moda({
   subsets: ['latin'],
   axes: ['opsz'],
-  variable: '--ah-serif',
+  variable: '--ah-wordmark',
 });
-export const sans = Inter({ subsets: ['latin'], variable: '--ah-sans' });
+export const sans = Jost({ subsets: ['latin'], variable: '--ah-sans' });

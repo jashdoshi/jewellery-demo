@@ -22,7 +22,7 @@ const PHOTO_TYPES = [
 const contactFields = {
   name: z.string().trim().min(1).max(120),
   email: z.email().max(200),
-  phone: z.string().trim().max(20).optional(),
+  phone: z.string().trim().min(7).max(20),
   // Bots fill every field; people never see this one.
   website: z.string().max(0).optional(),
 };

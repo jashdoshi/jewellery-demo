@@ -28,7 +28,12 @@ function Field({
     <label className="ah-field">
       <span>
         {label}
-        {!required && <span className="ah-muted"> (optional)</span>}
+        {required && (
+          <span className="ah-required" aria-hidden="true">
+            {' '}
+            *
+          </span>
+        )}
       </span>
       {children ?? (
         <input
@@ -53,7 +58,13 @@ function ContactFields(): ReactElement {
         required
         autoComplete="email"
       />
-      <Field label="Mobile number" name="phone" type="tel" autoComplete="tel" />
+      <Field
+        label="Mobile number"
+        name="phone"
+        type="tel"
+        required
+        autoComplete="tel"
+      />
       {/* People never see this; bots fill it. */}
       <input
         className="ah-visually-hidden"
@@ -203,7 +214,7 @@ export function CustomPieceForm(): ReactElement {
         <Select
           variant="field"
           showLabel
-          label="Piece (optional)"
+          label="Piece"
           name="pieceType"
           placeholder="Choose"
           value={pieceType}
@@ -213,7 +224,7 @@ export function CustomPieceForm(): ReactElement {
         <Select
           variant="field"
           showLabel
-          label="Metal (optional)"
+          label="Metal"
           name="metal"
           placeholder="Choose"
           value={metal}

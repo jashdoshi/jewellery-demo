@@ -2,8 +2,8 @@
 
 Reference: supplied 6.109-second video. The website inside the laptop is the implementation target.
 
-- Warm ivory stage, white header, near-black type, deep green, richly refracting emerald and reflective yellow gold.
-- Centered uppercase high-contrast serif narrative headlines; restrained sans-serif navigation.
+- Light ivory page (#fffdf9), beige kept for one or two bands, near-black type, deep red (#8c111c) footer and primary buttons, berry for the wordmark only, richly refracting emerald and reflective yellow gold.
+- One typeface, Jost, in six styles (display, title, subtitle, label, body, small), all set in `src/features/shell/type.css`. Headings and labels are letter-spaced capitals; Bodoni Moda is for the araaha wordmark only.
 - Thin 80px desktop header, centered wordmark, collection links to the left, functional information menu to the right.
 - One pinned viewport spans the stone, setting, necklace and worn portrait phases.
 - Generous negative space and soft ground shadow; no cards or decorative gradients.
@@ -15,3 +15,8 @@ Reference: supplied 6.109-second video. The website inside the laptop is the imp
 - Product page: large sticky ring photograph beside a white configurator; square option buttons, discreet metal swatches and a ruled, itemised INR price breakdown.
 
 The hero now seats the emerald before revealing the chain. The chain grows symmetrically from the bail along a fixed, collision-free path; the entire necklace shares one transform during the pullback. Scroll damping is independent of display refresh rate. The rendered pendant aligns to the photographed pendant before a coordinated crossfade.
+
+- Footer, after kinnstudio.com: flat red, links on the right, a giant tone-on-tone "araaha" shown whole. The letters are filled with micro-engraving that a gold loupe makes readable; it follows the pointer, on desktop only.
+- Homepage photos (`public/images/home/`): no faces. Category tiles show the piece on a pale grey backdrop and fade to it worn on hover (mouse only). Other sections show pieces in real settings: velvet box on terracotta, rope spool, teal silk, a saree. Generated with Higgsfield as stand-ins until the shop photographs its own pieces.
+- The Araaha promise: one quiet centred row, four line icons over short labels (hallmarked gold, certified stones, itemised pricing, until you're happy). No other claims until the client confirms them.
+- Shop pages, after jessicamccormack.com: centred title, plain-text controls, 3:4 tiles with centred name and price, wide row gaps, and short silent films that link to other pages. `src/features/shop/film-layout.ts` decides where the films go.

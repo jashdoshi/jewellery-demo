@@ -1,0 +1,200 @@
+/* The footer, after kinnstudio.com: flat red, links at the right, a giant wordmark shown whole. Type styles live in type.css. */
+.ah-footer {
+  --deep-lit: #a92634;
+  --engraving: #f3d9a4;
+  position: relative;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--on-deep);
+}
+.ah-footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: clamp(40px, 6vw, 96px);
+  padding: 80px clamp(16px, 2.8vw, 40px) 0;
+}
+.ah-footer-house p {
+  margin-top: 16px;
+  color: var(--on-deep-muted);
+}
+.ah .ah-footer-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 420px;
+  height: 52px;
+  margin-top: 32px;
+  padding: 0 18px;
+  border: 1px solid var(--on-deep-muted);
+  color: var(--on-deep) !important;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+.ah-footer-start svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.ah .ah-footer-start:hover {
+  background: var(--on-deep);
+  color: var(--deep) !important;
+}
+.ah-footer nav {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 40px 24px;
+}
+.ah-footer h3 {
+  margin-bottom: 20px !important;
+}
+.ah-footer nav a {
+  display: block;
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--on-deep) !important;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.ah-footer nav a:hover {
+  text-decoration: underline;
+}
+/* The red focus ring would vanish on the red. */
+.ah-footer a:focus-visible {
+  outline-color: var(--on-deep);
+}
+.ah-footer-legal {
+  padding: 20px clamp(16px, 2.8vw, 40px) 20px;
+  color: var(--on-deep);
+}
+
+/* The wordmark and the loupe */
+.ah-wordmark {
+  position: relative;
+  margin-top: 16px;
+  padding-top: 24px;
+  user-select: none;
+}
+.ah-wordmark > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ah-loupe {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 264px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* The mouse passes through it, so it never traps the pointer or blocks what lies beneath. */
+  pointer-events: none;
+  /* Off the page until it is placed. */
+  transform: translate(-100vw, 0);
+  filter: drop-shadow(0 18px 22px rgb(40 2 6 / 0.55));
+}
+.ah-loupe-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #7a0d17;
+}
+/* Glass: darker towards the edge, with one soft window reflection. */
+.ah-loupe::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse 46% 26% at 34% 17%,
+      rgb(255 255 255 / 0.26),
+      transparent
+    ),
+    radial-gradient(circle, transparent 58%, rgb(50 0 6 / 0.5) 71%);
+}
+/* The gold rim. */
+.ah-loupe::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -11px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    #8a5f22,
+    #f7e2ae 12%,
+    #c9973f 24%,
+    #7c521b 38%,
+    #e9c57c 50%,
+    #fff3d0 58%,
+    #b98534 70%,
+    #6f4817 84%,
+    #8a5f22
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 240 205 / 0.55),
+    inset 0 0 0 10px rgb(90 55 12 / 0.12);
+  mask: radial-gradient(
+    circle closest-side,
+    transparent calc(100% - 12px),
+    #000 calc(100% - 11px)
+  );
+}
+.ah-microprint,
+.ah-engraved-mark text {
+  font-family: var(--ah-sans), sans-serif;
+  fill: var(--engraving);
+}
+.ah-microprint {
+  fill-opacity: 0.4;
+}
+.ah-engraved-mark text {
+  font-weight: 500;
+  text-anchor: middle;
+}
+.ah-engraved-mark rect {
+  fill: var(--deep-lit);
+}
+.ah-engraved-mark path {
+  stroke: var(--engraving);
+  stroke-width: 0.35;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ah-wordmark,
+  .ah-loupe {
+    cursor: none;
+  }
+}
+/* The loupe is for desktop only: phones, tablets and narrow windows show the plain wordmark. */
+@media (max-width: 760px), not all and (hover: hover) and (pointer: fine) {
+  .ah-loupe {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .ah-footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .ah-footer-top {
+    padding-top: 64px;
+  }
+  .ah-footer nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ah-footer nav a {
+    padding: 8px 0;
+  }
+  .ah-wordmark {
+    margin-top: 16px;
+    padding-top: 24px;
+  }
+}

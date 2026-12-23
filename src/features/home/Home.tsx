@@ -7,17 +7,10 @@ import type { CSSProperties, ReactElement } from 'react';
 
 import { SiteShell } from '@/features/shell/SiteShell';
 
-import {
-  CATEGORIES,
-  CATEGORY_TILES,
-  FILM,
-  NAME_PARTS,
-  PROMISES,
-  SHAPES,
-} from './content';
+import { CATEGORIES, CATEGORY_TILES, FILM, SHAPES } from './content';
 import { FeaturedPieces } from './FeaturedPieces';
-import { PromiseIcon } from './Icons';
-import { ShapeIcon } from './Shapes';
+import { Promises } from './Promises';
+import { ShapeTile } from './ShapeTile';
 import { useFilm } from './use-film';
 
 const HEADLINE = ['Worthy', 'of', 'every', 'milestone'] as const;
@@ -126,6 +119,14 @@ export function Home(): ReactElement {
               <span className="ah-tile-image">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={tile.image} alt={tile.alt} loading="lazy" />
+                {/* The same piece worn, shown on hover. Decorative: the alt above already names the piece. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="ah-tile-worn"
+                  src={tile.worn}
+                  alt=""
+                  loading="lazy"
+                />
               </span>
               <span className="ah-tile-label">{tile.label}</span>
               <span className="ah-tile-note">
@@ -139,40 +140,57 @@ export function Home(): ReactElement {
         </div>
       </section>
 
-      {/* 3. Lab-grown, as an editorial split. */}
+      {/* 3. Shop by shape. Placed high on request; move this block to reorder. */}
+      <section
+        className="ah-section ah-section--center"
+        aria-labelledby="ah-shape-title"
+      >
+        <h2 id="ah-shape-title">Shop by shape</h2>
+        <div className="ah-shapes">
+          {SHAPES.map((shape): ReactElement => (
+            <ShapeTile key={shape} shape={shape} />
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Lab-grown, as an editorial split. */}
       <section
         id="lab-grown"
         className="ah-editorial"
         aria-labelledby="ah-lab-title"
       >
-        <div className="ah-editorial-copy">
-          <h2 id="ah-lab-title">The same fire. A new kind of diamond.</h2>
-          <p>
-            Real diamonds, grown rather than mined, set by a family that has
-            worked with natural diamonds since 1998. Certified, and priced line
-            by line.
-          </p>
-          <Link className="ah-button" href="/collections/lab-grown">
-            Explore lab-grown
-          </Link>
-        </div>
-        <div className="ah-editorial-collage">
+        <figure className="ah-editorial-lead">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/ah-loose.webp"
-            alt="Loose lab-grown diamonds in several cuts on diamond paper, with tweezers and a loupe."
+            src="/images/home/lab-velvet.webp"
+            alt="An oval diamond solitaire in an open olive velvet ring box on terracotta sand, in hard sun."
             loading="lazy"
           />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/ah-k2.webp"
-            alt="An oval diamond pendant in a four-prong gold setting on polished stone."
-            loading="lazy"
-          />
+        </figure>
+        <div className="ah-editorial-side">
+          <div className="ah-editorial-copy">
+            <h2 id="ah-lab-title">The same fire. A new kind of diamond.</h2>
+            <p>
+              Real diamonds, grown rather than mined, set by a family that has
+              worked with natural diamonds since 1998. Certified, and priced
+              line by line.
+            </p>
+            <Link className="ah-button" href="/collections/lab-grown">
+              Explore lab-grown
+            </Link>
+          </div>
+          <figure className="ah-editorial-detail">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/home/lab-rope.webp"
+              alt="Gold huggie earrings with pear diamond drops hung on a spool of mustard rope, beside cream cord and a needle."
+              loading="lazy"
+            />
+          </figure>
         </div>
       </section>
 
-      {/* 4. For the moments: a lifestyle photograph beside one piece. */}
+      {/* 5. For the moments: a lifestyle photograph beside one piece. */}
       <section
         id="everyday"
         className="ah-moments"
@@ -181,8 +199,8 @@ export function Home(): ReactElement {
         <figure className="ah-moments-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/ah-bride.webp"
-            alt="A woman in an ivory silk saree wearing fine gold and diamond jewellery."
+            src="/images/home/moments-hands.webp"
+            alt="Hands resting on an ivory silk saree with a red border, wearing thin gold bangles, a diamond tennis bracelet and a gold band."
             loading="lazy"
           />
         </figure>
@@ -191,8 +209,8 @@ export function Home(): ReactElement {
           <Link className="ah-moments-piece" href="/products/arc-band">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/arc-band-yellow.webp"
-              alt="The Arc Band in 18KT yellow gold."
+              src="/images/home/band-silk.webp"
+              alt="The Arc Band in 18KT yellow gold, resting on teal silk."
               loading="lazy"
             />
           </Link>
@@ -218,26 +236,6 @@ export function Home(): ReactElement {
         </div>
       </section>
 
-      {/* 5. Discover by shape. */}
-      <section
-        className="ah-section ah-section--center"
-        aria-labelledby="ah-shape-title"
-      >
-        <h2 id="ah-shape-title">Start with the stone</h2>
-        <div className="ah-shapes">
-          {SHAPES.map((shape): ReactElement => (
-            <Link
-              key={shape}
-              className="ah-shape"
-              href={`/collections/all?shape=${shape.toLowerCase()}`}
-            >
-              <ShapeIcon shape={shape} />
-              <span>{shape}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* 6. Pieces, with live prices. */}
       <FeaturedPieces />
 
@@ -250,8 +248,8 @@ export function Home(): ReactElement {
         <Link className="ah-invite" href="/custom">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/ah-karigar.webp"
-            alt="A goldsmith's hands shaping a gold ring on a mandrel."
+            src="/images/home/karigar.webp"
+            alt="A goldsmith's hands filing a gold ring on a mandrel at a wooden bench."
             loading="lazy"
           />
           <span className="ah-invite-copy">
@@ -279,38 +277,8 @@ export function Home(): ReactElement {
         </Link>
       </section>
 
-      {/* 8. The name. */}
-      <section className="ah-name" aria-labelledby="ah-name-title">
-        <h2 id="ah-name-title">Why Araaha</h2>
-        <div className="ah-name-grid">
-          {NAME_PARTS.map((part): ReactElement => (
-            <article key={part.meaning}>
-              <p className="ah-name-mark">{part.mark}</p>
-              <p className="ah-name-script">{part.script}</p>
-              <h3>{part.meaning}</h3>
-              <p>{part.body}</p>
-            </article>
-          ))}
-        </div>
-        <p className="ah-name-close">
-          When you buy something for yourself, or for someone you love, you
-          should know you&rsquo;re worth it.
-        </p>
-      </section>
-
-      {/* 9. The promise. */}
-      <section className="ah-promises" aria-labelledby="ah-promise-title">
-        <h2 id="ah-promise-title">The Araaha promise</h2>
-        <div className="ah-promise-row">
-          {PROMISES.map((item, index): ReactElement => (
-            <article key={item.title}>
-              <PromiseIcon index={index} />
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* 8. The promise. */}
+      <Promises />
     </SiteShell>
   );
 }

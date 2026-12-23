@@ -1,4 +1,4 @@
-/** Presentation: published reviews, and a form whose reviews wait for the owner's approval. */
+/** Presentation: published reviews and a form whose reviews wait for the owner's approval, folded into one product-page accordion so an empty list stays out of the way at launch. */
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -101,21 +101,24 @@ export function Reviews({
   }
 
   return (
-    <section className="ah-reviews" aria-labelledby="ah-reviews-title">
-      <div className="ah-section-head">
-        <h2 id="ah-reviews-title">Reviews</h2>
-        {data && data.count > 0 && (
-          <p>
-            <Stars rating={data.average} />{' '}
-            <span className="ah-muted">
-              {data.average} from {data.count}{' '}
-              {data.count === 1 ? 'review' : 'reviews'}
+    <details id="reviews" className="ah-accordion ah-reviews">
+      <summary>
+        <span>
+          Reviews
+          {data && data.count > 0 && (
+            <span className="ah-reviews-summary">
+              <Stars rating={data.average} />
+              <span className="ah-muted">
+                {data.average} ({data.count})
+              </span>
             </span>
-          </p>
-        )}
-      </div>
+          )}
+        </span>
+      </summary>
       {data && data.count === 0 && (
-        <p className="ah-muted">No reviews of the {productTitle} yet.</p>
+        <p className="ah-muted ah-small">
+          No reviews of the {productTitle} yet. Be the first.
+        </p>
       )}
       <ul className="ah-review-list">
         {data?.reviews.map((review): ReactElement => (
@@ -190,6 +193,6 @@ export function Reviews({
           Write a review
         </button>
       )}
-    </section>
+    </details>
   );
 }

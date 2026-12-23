@@ -1,0 +1,186 @@
+/* Typography: the only place the storefront sets type. One family (Jost) in six styles, after the
+   single-Futura system on sabyasachi.com. Add a selector to a style below; do not add a new style.
+   Loaded after home.css and shop.css. */
+.ah {
+  --font: var(--ah-sans), 'Century Gothic', sans-serif;
+  --type-display: 500 clamp(30px, 3.4vw, 48px) / 1.16 var(--font);
+  --type-title: 500 clamp(22px, 2vw, 28px) / 1.3 var(--font);
+  --type-subtitle: 500 17px/1.4 var(--font);
+  --type-label: 500 14px/1.5 var(--font);
+  --type-body: 400 17px/1.6 var(--font);
+  --type-small: 400 14px/1.5 var(--font);
+
+  font: var(--type-body);
+}
+
+/* Display: the one large line on a page that opens with a full-screen image. */
+.ah
+  :is(
+    .ah-film-intro h1,
+    .ah-film-headline,
+    .ah-story-hero h1,
+    .ah-split-copy h1
+  ) {
+  font: var(--type-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Title: page and section headings. */
+.ah :is(h1, h2),
+.ah :is(.ah-film-beat, .ah-story-close > p, .ah-points-figure) {
+  font: var(--type-title);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Product names keep their own capitals, on the tile and on the page. */
+.ah .ah-product-title h1 {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Subtitle: headings inside a section, and the names on picture tiles. */
+.ah h3,
+.ah
+  :is(
+    .ah-tile-label,
+    .ah-invite-title,
+    .ah-film-tile-title,
+    .ah-mega-feature span,
+    .ah-mobile-menu summary,
+    .ah-bag-empty-title,
+    .ah-dialog-head h2,
+    .ah-content h2,
+    .ah-prose h2,
+    .ah-points h2
+  ) {
+  font: var(--type-subtitle);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Label: anything pressed or used to navigate. */
+.ah
+  :is(
+    .ah-button,
+    .ah-link,
+    .ah-nav a,
+    .ah-mega-column a.ah-mega-title,
+    .ah-invite-button,
+    .ah-shape,
+    .ah-footer h3,
+    .ah-footer-start,
+    .ah-option legend,
+    .ah-fieldset legend
+  ) {
+  font: var(--type-label);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Small: supporting detail, controls and dense data. */
+.ah
+  :is(
+    .ah-small,
+    .ah-note,
+    .ah-label,
+    .ah-text-button,
+    .ah-chip,
+    .ah-alert,
+    .ah-success,
+    .ah-mega-column a:not(.ah-mega-title),
+    .ah-film-photo figcaption,
+    .ah-film-hint,
+    .ah-tile-note,
+    .ah-promise-label,
+    .ah-bag-suggestions span,
+    .ah-bag-info,
+    .ah-bag-price,
+    .ah-field,
+    .ah-field input[type='file'],
+    .ah-field input[type='file']::file-selector-button,
+    .ah-check,
+    .ah-filters-row--status,
+    .ah-dropdown-label,
+    .ah-dropdown-button,
+    .ah-dropdown-list li,
+    .ah-product-tile-status,
+    .ah-product-tile-name,
+    .ah-product-tile-price,
+    .ah-heart--label,
+    .ah-breadcrumbs,
+    .ah-option legend .ah-muted,
+    .ah-option-value,
+    .ah-availability,
+    .ah-specs,
+    .ah-breakup-table,
+    .ah-reviews-summary,
+    .ah-rating legend,
+    .ah-timeline-when,
+    .ah-controls,
+    .ah-film-tile-link,
+    .ah-footer-house p,
+    .ah-footer nav a,
+    .ah-footer-legal
+  ) {
+  font: var(--type-small);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Body: form controls stay at body size, which also stops iOS zooming into them. */
+.ah
+  :is(
+    .ah-field input:not([type='file']),
+    .ah-field select,
+    .ah-field textarea,
+    .ah-search-form input,
+    .ah-dropdown--field .ah-dropdown-button
+  ) {
+  font: var(--type-body);
+}
+
+/* Emphasis within a style: weight only. */
+.ah
+  :is(
+    strong,
+    .ah-bag-info a,
+    .ah-bag-total,
+    .ah-product-price,
+    .ah-accordion summary,
+    .ah-dropdown-list li[aria-selected='true'],
+    .is-subtotal th,
+    .is-subtotal td:last-child,
+    .ah-breakup-table tfoot :is(th, td)
+  ) {
+  font-weight: 500;
+}
+.ah .ah-breakup-table :is(thead, tbody) th {
+  font-weight: 400;
+}
+.ah .ah-breakup-table .is-subtotal th {
+  font-weight: 500;
+}
+
+/* Prices and quantities line up. `font` resets this, so it is set last. */
+.ah
+  :is(
+    .ah-bag-price,
+    .ah-bag-total,
+    .ah-stepper span,
+    .ah-product-tile-price,
+    .ah-product-price,
+    .ah-option-value,
+    .ah-specs dd,
+    .ah-breakup-table,
+    .ah-points-figure
+  ) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The wordmark is the brand's logo, not a text style. */
+.ah :is(.ah-logo, .ah-wordmark-letters) {
+  font-family: var(--ah-wordmark), Georgia, serif;
+  font-variation-settings: 'opsz' 12;
+}

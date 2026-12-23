@@ -102,10 +102,21 @@ export const SHOP_MENU_EXTRAS: readonly MenuLink[] = [
   ),
 ];
 
+/** Footer link columns. The footer grid lays out one column per entry. */
 export const FOOTER_COLUMNS: readonly {
   title: string;
   links: readonly MenuLink[];
 }[] = [
+  {
+    title: 'Jewellery',
+    links: [
+      link('Rings'),
+      link('Earrings'),
+      link('Necklaces'),
+      link('Wristwear'),
+      link('All jewellery', 'all'),
+    ],
+  },
   {
     title: 'Shop',
     links: [
@@ -113,6 +124,7 @@ export const FOOTER_COLUMNS: readonly {
       link('Silver'),
       link('Lab-grown diamonds', 'lab-grown'),
       link('Gifts'),
+      { label: 'Custom pieces', href: '/custom' },
     ],
   },
   {
@@ -129,6 +141,8 @@ export const FOOTER_COLUMNS: readonly {
     title: 'About',
     links: [
       { label: 'Our story', href: '/pages/our-story' },
+      { label: 'My account', href: '/account' },
+      { label: 'Wishlist', href: '/wishlist' },
       { label: 'Privacy', href: '/policies/privacy-policy' },
       { label: 'Terms', href: '/policies/terms-of-service' },
       { label: 'Grievance officer', href: '/pages/grievance-officer' },

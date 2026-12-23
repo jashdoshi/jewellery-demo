@@ -13,6 +13,8 @@ import { rupees } from '@/features/shell/format';
 import { useShell } from '@/features/shell/shell-context';
 import type { ProductPageData } from '@/server/storefront';
 
+import { defaultVariant } from './default-variant';
+import { metalLabel } from './metal-label';
 import { PincodeCheck } from './PincodeCheck';
 import { PriceBreakup } from './PriceBreakup';
 import { Reviews } from './Reviews';
@@ -35,25 +37,6 @@ function selectionOf(variant: Variant): Record<string, string> {
   return Object.fromEntries(
     variant.options.map((option) => [option.name, option.value]),
   );
-}
-
-/** Opens on the product's own purity and colour and the middle size, so the first price is the typical one. */
-function defaultVariant(data: ProductPageData): Variant {
-  const { spec, options } = data.product;
-  const sizes =
-    options.find((option) => /size/i.test(option.name))?.values ?? [];
-  const middleSize = sizes[Math.floor(sizes.length / 2)];
-  const score = (variant: Variant): number =>
-    (variant.mode === 'sold_out' ? -10 : 0) +
-    variant.options.reduce((sum, option) => {
-      const value = option.value.toLowerCase();
-      if (spec.purity && value === spec.purity.toLowerCase()) return sum + 1;
-      if (spec.colour && value === spec.colour) return sum + 1;
-      if (/size/i.test(option.name) && option.value === middleSize)
-        return sum + 1;
-      return sum;
-    }, 0);
-  return [...data.variants].sort((a, b) => score(b) - score(a))[0];
 }
 
 export function ProductView({
@@ -133,11 +116,7 @@ export function ProductView({
 
   const purity = selected.Purity ?? product.spec.purity ?? '';
   const colour = selected.Colour?.toLowerCase() ?? product.spec.colour ?? '';
-  const metalLabel = product.spec.metal
-    ? `${purity} ${product.spec.metal === 'gold' ? `${colour} gold` : product.spec.metal}`
-        .replace(/\s+/g, ' ')
-        .trim()
-    : 'Metal';
+  const metal = metalLabel(product.spec.metal, purity, colour);
   const variantLabel =
     variant.title !== 'Default Title' ? variant.title : undefined;
   const stone = product.spec.stones[0];
@@ -291,7 +270,7 @@ export function ProductView({
             <summary>Price breakup</summary>
             <PriceBreakup
               breakdown={breakdown}
-              metalLabel={metalLabel}
+              metalLabel={metal}
               gstPercent={3}
             />
             <p className="ah-muted ah-small">
@@ -374,9 +353,9 @@ export function ProductView({
             <Link href="/policies/refund-policy">returns policy</Link>.
           </p>
         </details>
-      </div>
 
-      <Reviews productId={product.id} productTitle={product.title} />
+        <Reviews productId={product.id} productTitle={product.title} />
+      </div>
 
       {data.sample && (
         <p className="ah-note ah-product-note">

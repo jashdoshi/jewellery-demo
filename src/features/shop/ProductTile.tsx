@@ -48,9 +48,6 @@ export function ProductTile({
           {status && <span className="ah-product-tile-status">{status}</span>}
         </span>
         <span className="ah-product-tile-name">{product.title}</span>
-        {product.meta && (
-          <span className="ah-product-tile-meta">{product.meta}</span>
-        )}
         <span className="ah-product-tile-price">
           {`${product.fromPrice ? 'From ' : ''}${rupees(product.pricePaise)}`}
         </span>
