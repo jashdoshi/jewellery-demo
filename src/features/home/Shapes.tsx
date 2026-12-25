@@ -52,6 +52,32 @@ export function ShapeIcon({ shape }: { shape: Shape }): ReactElement {
           <rect x="22" y="22" width="20" height="20" />
         </g>
       )}
+      {shape === 'Radiant' && (
+        <g {...STROKE}>
+          <path d="M22 8h20l6 6v36l-6 6H22l-6-6V14z" />
+          <path d="M16 14l16 18 16-18M16 50l16-18 16 18M22 8l10 24 10-24M22 56l10-24 10 24" />
+        </g>
+      )}
+      {shape === 'Cushion' && (
+        <g {...STROKE}>
+          <rect x="11" y="11" width="42" height="42" rx="13" />
+          <rect x="22" y="22" width="20" height="20" rx="5" />
+          <path d="M15 15l7 7M49 15l-7 7M15 49l7-7M49 49l-7-7" />
+        </g>
+      )}
+      {shape === 'Marquise' && (
+        <g {...STROKE}>
+          <path d="M32 6c12 10 16 18 16 26s-4 16-16 26C20 48 16 40 16 32s4-16 16-26z" />
+          <path d="M32 20c5 5 7 8 7 12s-2 7-7 12c-5-5-7-8-7-12s2-7 7-12zM32 6v14M32 44v14" />
+        </g>
+      )}
+      {shape === 'Asscher' && (
+        <g {...STROKE}>
+          <path d="M22 10h20l12 12v20L42 54H22L10 42V22z" />
+          <path d="M25 18h14l7 7v14l-7 7H25l-7-7V25z" />
+          <path d="M28 25h8l3 3v8l-3 3h-8l-3-3v-8z" />
+        </g>
+      )}
     </svg>
   );
 }

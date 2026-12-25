@@ -149,3 +149,17 @@ export const FOOTER_COLUMNS: readonly {
     ],
   },
 ];
+
+/** The showroom, shown in the footer. Lines break where the address reads naturally on a card. */
+export const SHOWROOM = {
+  lines: [
+    'Shop No. 3, 175 Manekia Building',
+    'Jail Road (E), Dongri',
+    'Mumbai 400009',
+  ],
+  mapsHref:
+    'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(
+      'Shop No. 3, 175 Manekia Building, Jail Road (E), Dongri, Mumbai 400009',
+    ),
+} as const;

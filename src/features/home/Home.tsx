@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 
+import { collectionHref } from '@/features/shell/nav';
 import { SiteShell } from '@/features/shell/SiteShell';
 
-import { CATEGORIES, CATEGORY_TILES, FILM, SHAPES } from './content';
+import { CATEGORY_TILES, FILM, SHAPES } from './content';
 import { FeaturedPieces } from './FeaturedPieces';
+import { GiftBox } from './GiftBox';
 import { Promises } from './Promises';
 import { ShapeTile } from './ShapeTile';
 import { useFilm } from './use-film';
@@ -112,29 +114,16 @@ export function Home(): ReactElement {
         <div className="ah-tiles">
           {CATEGORY_TILES.map((tile): ReactElement => (
             <Link
-              key={tile.label}
+              key={tile.handle}
               className="ah-tile"
-              href={`/collections/${tile.label.toLowerCase()}`}
+              href={collectionHref(tile.handle)}
             >
               <span className="ah-tile-image">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={tile.image} alt={tile.alt} loading="lazy" />
-                {/* The same piece worn, shown on hover. Decorative: the alt above already names the piece. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="ah-tile-worn"
-                  src={tile.worn}
-                  alt=""
-                  loading="lazy"
-                />
               </span>
               <span className="ah-tile-label">{tile.label}</span>
-              <span className="ah-tile-note">
-                {
-                  CATEGORIES.find((item): boolean => item.label === tile.label)
-                    ?.note
-                }
-              </span>
+              <span className="ah-tile-note">{tile.note}</span>
             </Link>
           ))}
         </div>
@@ -190,51 +179,8 @@ export function Home(): ReactElement {
         </div>
       </section>
 
-      {/* 5. For the moments: a lifestyle photograph beside one piece. */}
-      <section
-        id="everyday"
-        className="ah-moments"
-        aria-labelledby="ah-moments-title"
-      >
-        <figure className="ah-moments-photo">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/home/moments-hands.webp"
-            alt="Hands resting on an ivory silk saree with a red border, wearing thin gold bangles, a diamond tennis bracelet and a gold band."
-            loading="lazy"
-          />
-        </figure>
-        <div className="ah-moments-side">
-          <h2 id="ah-moments-title">For the moments you&rsquo;ve earned</h2>
-          <Link className="ah-moments-piece" href="/products/arc-band">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/home/band-silk.webp"
-              alt="The Arc Band in 18KT yellow gold, resting on teal silk."
-              loading="lazy"
-            />
-          </Link>
-          <ul className="ah-moments-links">
-            <li>
-              <h3>For her</h3>
-              <p>
-                Your first salary, her first piece from you. Fine jewellery
-                priced for young professionals.
-              </p>
-              <Link className="ah-link" href="/collections/gifts">
-                Shop gifts
-              </Link>
-            </li>
-            <li>
-              <h3>For yourself</h3>
-              <p>Everyday silver. Pieces you&rsquo;ll reach for.</p>
-              <Link className="ah-link" href="/collections/silver">
-                Shop silver
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* 5. The gift box: write the note, then choose the piece. */}
+      <GiftBox />
 
       {/* 6. Pieces, with live prices. */}
       <FeaturedPieces />
@@ -248,8 +194,8 @@ export function Home(): ReactElement {
         <Link className="ah-invite" href="/custom">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/home/karigar.webp"
-            alt="A goldsmith's hands filing a gold ring on a mandrel at a wooden bench."
+            src="/images/home/invite-custom.webp"
+            alt="Gold huggie earrings with pear diamond drops hooked into a spool of mustard rope, beside a cream spool and a needle."
             loading="lazy"
           />
           <span className="ah-invite-copy">
@@ -257,14 +203,16 @@ export function Home(): ReactElement {
             <span className="ah-invite-body">
               Send us a photo or an idea. Our karigars will make it.
             </span>
-            <span className="ah-invite-button">Start a custom piece</span>
+            <span className="ah-button ah-invite-button">
+              Start a custom piece
+            </span>
           </span>
         </Link>
         <Link className="ah-invite" href="/pages/our-story">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/ah-heritage.webp"
-            alt="A brass gold scale and a family ledger on an old shop counter."
+            src="/images/home/invite-story.webp"
+            alt="Arms crossed on the back of a teak chair, wearing a diamond tennis bracelet, an oval solitaire ring and a long diamond earring."
             loading="lazy"
           />
           <span className="ah-invite-copy">
@@ -272,7 +220,7 @@ export function Home(): ReactElement {
             <span className="ah-invite-body">
               From Rajasthan to Mumbai, one family of goldsmiths.
             </span>
-            <span className="ah-invite-button">Read our story</span>
+            <span className="ah-button ah-invite-button">Read our story</span>
           </span>
         </Link>
       </section>

@@ -4,6 +4,7 @@
  */
 import { z } from 'zod';
 
+import { GIFT_NOTE_MAX_LENGTH } from '@/features/commerce/gift-note';
 import { trackCart } from '@/server/carts';
 import { PAN_PATTERN } from '@/server/checkout';
 import { HttpError, json, readJson, route } from '@/server/http';
@@ -29,7 +30,7 @@ const schema = z.object({
   email: z.email().optional(),
   phone: z.string().trim().max(20).optional(),
   marketingConsent: z.boolean().optional(),
-  giftMessage: z.string().trim().max(300).optional(),
+  giftMessage: z.string().trim().max(GIFT_NOTE_MAX_LENGTH).optional(),
   discountCodes: z.array(z.string().trim().max(60)).max(5).optional(),
   giftCards: z.array(z.string().trim().max(60)).max(5).optional(),
 });

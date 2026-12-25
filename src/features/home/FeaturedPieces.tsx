@@ -42,12 +42,6 @@ export function FeaturedPieces(): ReactElement {
               />
             ))}
       </div>
-      {pieces?.sample && (
-        <p className="ah-note">
-          Sample pieces at illustrative rates. The first collection is still
-          being finalised.
-        </p>
-      )}
     </section>
   );
 }

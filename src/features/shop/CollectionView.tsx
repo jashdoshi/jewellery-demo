@@ -76,12 +76,6 @@ export function CollectionView({
           </Link>
         </div>
       )}
-      {listing.sample && (
-        <p className="ah-note">
-          Sample pieces at illustrative rates. The first collection is still
-          being finalised.
-        </p>
-      )}
     </div>
   );
 }

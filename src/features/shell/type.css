@@ -94,6 +94,7 @@
     .ah-film-hint,
     .ah-tile-note,
     .ah-promise-label,
+    .ah-gift-status,
     .ah-bag-suggestions span,
     .ah-bag-info,
     .ah-bag-price,
@@ -121,6 +122,7 @@
     .ah-controls,
     .ah-film-tile-link,
     .ah-footer-house p,
+    .ah-footer-address,
     .ah-footer nav a,
     .ah-footer-legal
   ) {
@@ -177,6 +179,19 @@
     .ah-points-figure
   ) {
   font-variant-numeric: tabular-nums;
+}
+
+/* The note on the gift card is printed on an object inside a photograph, so it is sized in the photo's own units
+   and grows or shrinks with it; gift-card.ts picks the step by the note's length. Same family, not a new style. */
+.ah .ah-gift-card {
+  font: 400 1.5cqi / 1.45 var(--font);
+  letter-spacing: 0.01em;
+}
+.ah .ah-gift-card[data-size='medium'] {
+  font-size: 1.14cqi;
+}
+.ah .ah-gift-card[data-size='small'] {
+  font-size: 0.82cqi;
 }
 
 /* The wordmark is the brand's logo, not a text style. */

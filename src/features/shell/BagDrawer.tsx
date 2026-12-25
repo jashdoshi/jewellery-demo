@@ -7,6 +7,12 @@ import type { FormEvent, ReactElement } from 'react';
 
 import { api } from '@/features/commerce/api';
 import { CartError, useCart } from '@/features/commerce/use-cart';
+import {
+  finalGiftNote,
+  GIFT_NOTE_MAX_LENGTH,
+  giftNoteCharactersLeft,
+} from '@/features/commerce/gift-note';
+import { useGiftNote } from '@/features/commerce/use-gift-note';
 import type { CheckoutBlock } from '@/features/commerce/use-cart';
 
 import { Dialog } from './Dialog';
@@ -90,6 +96,7 @@ export function BagDrawer({
     'idle',
   );
   const [code, setCode] = useState('');
+  const [giftNote, setGiftNote] = useGiftNote();
   const [messages, setMessages] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -152,6 +159,8 @@ export function BagDrawer({
         email: email || undefined,
         phone: phone || undefined,
         marketingConsent: consent,
+        // Always sent, so clearing the note here also clears it on the order.
+        giftMessage: finalGiftNote(giftNote),
         ...(needsPan
           ? { pan: pan.toUpperCase(), panName: panName || undefined }
           : {}),
@@ -353,6 +362,23 @@ export function BagDrawer({
                 bag, by email and WhatsApp
               </span>
             </label>
+          </fieldset>
+
+          <fieldset className="ah-fieldset">
+            <legend>Gift note</legend>
+            <label className="ah-field">
+              <span>Optional. It reaches us with your order.</span>
+              <textarea
+                rows={3}
+                maxLength={GIFT_NOTE_MAX_LENGTH}
+                value={giftNote}
+                aria-describedby="ah-bag-note-count"
+                onChange={(event) => setGiftNote(event.target.value)}
+              />
+            </label>
+            <p id="ah-bag-note-count" className="ah-muted ah-small">
+              {giftNoteCharactersLeft(giftNote)} characters left
+            </p>
           </fieldset>
 
           {needsPan && (

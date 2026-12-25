@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactElement } from 'react';
 
 import { Loupe } from './Loupe';
-import { FOOTER_COLUMNS } from './nav';
+import { FOOTER_COLUMNS, SHOWROOM } from './nav';
 
 export function Footer(): ReactElement {
   return (
@@ -12,6 +12,13 @@ export function Footer(): ReactElement {
         <div className="ah-footer-house">
           <h2>Worthy of every milestone</h2>
           <p>Araaha is a brand of Soni Ladhubhai Jewellers, Mumbai.</p>
+          <address className="ah-footer-address">
+            <a href={SHOWROOM.mapsHref} target="_blank" rel="noreferrer">
+              {SHOWROOM.lines.map((line): ReactElement => (
+                <span key={line}>{line}</span>
+              ))}
+            </a>
+          </address>
           <Link className="ah-footer-start" href="/custom">
             Start a custom piece
             <svg viewBox="0 0 10 16" width="8" height="13" aria-hidden="true">

@@ -487,9 +487,10 @@
 }
 
 /* Explore by category */
+/* Explore by category: one still row of six, the pieces worn. */
 .ah-tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--gap);
 }
 .ah-tile {
@@ -498,32 +499,19 @@
   text-decoration: none;
 }
 .ah-tile-image {
-  position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--surface);
 }
-/* The worn photo waits on top of the piece and fades in on hover, with the same timing as the shop tiles. Mouse only: touch goes straight to the collection. */
-.ah .ah-tile-worn {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity var(--duration-medium) var(--ease);
-}
-.ah-tile-image img:first-child {
+.ah-tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 1200ms var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  .ah-tile:is(:hover, :focus-visible) .ah-tile-worn {
-    opacity: 1;
-  }
-  .ah-tile:is(:hover, :focus-visible) .ah-tile-image img:first-child {
+  .ah-tile:is(:hover, :focus-visible) .ah-tile-image img {
     transform: scale(1.03);
-  }
-}
-@media not all and (hover: hover) and (pointer: fine) {
-  .ah .ah-tile-worn {
-    display: none;
   }
 }
 .ah-tile-label {
@@ -591,52 +579,82 @@
   object-position: 40% 50%;
 }
 
-/* For the moments */
-.ah-moments {
+/* The gift box: the photograph and the words side by side, the words centred against it. The photo keeps one
+   square shape at every width so the note always lands on the card. */
+.ah-gift {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 120px) var(--pad);
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  background: var(--band);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
 }
-.ah-moments-photo {
+.ah-gift-photo {
+  position: relative;
   margin: 0;
-  min-height: 640px;
-}
-.ah-moments-side {
-  padding: clamp(48px, 6vw, 96px) var(--pad);
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  justify-content: center;
-}
-.ah-moments-piece {
-  display: block;
-  width: min(100%, 320px);
   aspect-ratio: 1;
-  background: var(--bg);
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--surface);
 }
-.ah-moments-links {
-  list-style: none;
+.ah .ah-gift-photo img {
+  position: absolute;
+  inset: 0;
+}
+/* The card in the lid, measured on the photograph. Ink multiplies into the paper so it reads as printed. */
+.ah-gift-card {
+  position: absolute;
+  left: 48.9%;
+  top: 10.4%;
+  width: 18.2%;
+  height: 18.7%;
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
+  padding: 1.85cqi 1.7cqi;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: rgb(44 32 28 / 0.86);
+  mix-blend-mode: multiply;
 }
-.ah-moments-links li {
+.ah-gift-card[data-sample='true'] {
+  color: rgb(44 32 28 / 0.4);
+}
+.ah-gift-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 20px;
+  max-width: 440px;
 }
-
-.ah-moments-links p {
+.ah-gift-copy > p {
+  color: var(--muted);
+}
+.ah-gift-field {
+  width: 100%;
+  margin-top: 8px;
+}
+.ah-gift-field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+.ah-gift-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: -12px 0 8px;
   color: var(--muted);
 }
 
 /* Discover by shape */
 .ah-shapes {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: var(--gap);
 }
 .ah-shape {
@@ -703,7 +721,13 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--scrim) 25%, transparent 75%);
+  /* A short shade under the words only, so the photo above keeps its true colours. */
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.55),
+    rgb(0 0 0 / 0.3) 22%,
+    transparent 42%
+  );
 }
 .ah-invite-copy {
   position: absolute;
@@ -720,19 +744,12 @@
 .ah-invite-body {
   opacity: 0.85;
 }
+/* The card is the link, so its button takes the shared crimson style and wipes in when the whole card is hovered. */
 .ah-invite-button {
   margin-top: 12px;
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 20px;
-  background: var(--on-image);
-  color: var(--ink);
-  border-radius: var(--radius);
-  transition: background-color var(--duration-fast) var(--ease);
 }
-.ah-invite:hover .ah-invite-button {
-  background: var(--bg);
+.ah .ah-invite:hover .ah-invite-button::before {
+  transform: scaleX(1);
 }
 
 /* The promise: one quiet row, after the jewellers' trust bars. Icons over short labels, nothing else. */
@@ -774,10 +791,7 @@
     padding: 0 10px;
   }
   .ah-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ah-moments {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
   /* Tablet: the words across the top, then the two photos side by side at one height. */
   .ah-editorial {
@@ -800,18 +814,29 @@
     grid-area: detail;
     min-height: 0;
   }
-  .ah-moments-photo {
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-  }
   .ah-pieces {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ah-shapes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
+  /* Phones: six columns would be thumbnails, so the row keeps going past the edge and scrolls sideways. */
+  .ah-tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 42vw;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .ah-tile {
+    scroll-snap-align: start;
+  }
   .ah-editorial {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'lead' 'copy' 'detail';
@@ -868,8 +893,12 @@
   .ah-invites {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ah-moments-links {
+  /* Phone: the box runs edge to edge above the words, so the card stays large enough to read. */
+  .ah-gift {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-gift-photo {
+    margin: 0 calc(-1 * var(--pad));
   }
   .ah-promise-row {
     display: grid;
