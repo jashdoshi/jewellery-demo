@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 
 import { track } from '@/features/commerce/analytics';
@@ -13,6 +13,8 @@ import { rupees } from '@/features/shell/format';
 import { useShell } from '@/features/shell/shell-context';
 import type { ProductPageData } from '@/server/storefront';
 
+import { BAND_MODELS, metalColour } from './band-model';
+import { Band360 } from './Band360';
 import { defaultVariant } from './default-variant';
 import { metalLabel } from './metal-label';
 import { PincodeCheck } from './PincodeCheck';
@@ -55,8 +57,9 @@ export function ProductView({
   const [enquiring, setEnquiring] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const { add } = useCart();
-  const { openBag } = useShell();
+  const { cart, add } = useCart();
+  const { openBag, flyToBag } = useShell();
+  const leadImageRef = useRef<HTMLImageElement>(null);
 
   const variant = useMemo(
     (): Variant =>
@@ -66,6 +69,8 @@ export function ProductView({
     [variants, selected, initial],
   );
   const breakdown = variant.breakdown;
+  // Per variant: the 18KT ring in the bag does not mark the 14KT one as added.
+  const bagLine = cart.lines.find((line) => line.variantId === variant.id);
 
   useEffect((): void => {
     track('view_item', {
@@ -100,10 +105,14 @@ export function ProductView({
   async function addToBag(): Promise<void> {
     setAdding(true);
     setMessage(null);
+    // The piece flies into its box while the bag saves it; the bag opens once both are done.
+    const flight = flyToBag(leadImageRef.current);
     try {
       await add(variant.id, 1);
+      await flight.finished;
       openBag();
     } catch (error) {
+      flight.cancel();
       setMessage(
         error instanceof CartError
           ? error.message
@@ -120,6 +129,8 @@ export function ProductView({
   const variantLabel =
     variant.title !== 'Default Title' ? variant.title : undefined;
   const stone = product.spec.stones[0];
+  // A product with a 3D model opens on it; its photographs follow.
+  const band = BAND_MODELS[product.handle];
 
   return (
     <div className="ah-product">
@@ -132,13 +143,22 @@ export function ProductView({
       </nav>
 
       <div className="ah-product-gallery">
+        {band && gallery[0] && (
+          <Band360
+            band={band}
+            colour={metalColour(selected.Colour ?? product.spec.colour)}
+            poster={gallery[0].url}
+            title={product.title}
+          />
+        )}
         {gallery.map((image, index): ReactElement => (
           <figure
             key={image.url}
-            className={index === 0 ? 'is-lead' : undefined}
+            className={index === 0 && !band ? 'is-lead' : undefined}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              ref={index === 0 ? leadImageRef : undefined}
               src={image.url}
               alt={image.altText ?? product.title}
               fetchPriority={index === 0 ? 'high' : undefined}
@@ -214,7 +234,7 @@ export function ProductView({
         </p>
 
         <div className="ah-product-actions">
-          {variant.mode === 'buy' && (
+          {variant.mode === 'buy' && !bagLine && (
             <button
               type="button"
               className="ah-button ah-button--block"
@@ -223,6 +243,39 @@ export function ProductView({
             >
               {adding ? 'Adding…' : 'Add to bag'}
             </button>
+          )}
+          {/* Once it is in the bag the button opens the bag, where the quantity is changed, rather than adding again. */}
+          {variant.mode === 'buy' && bagLine && (
+            <>
+              <button
+                type="button"
+                className="ah-button ah-button--block ah-button--added"
+                disabled={adding}
+                onClick={openBag}
+              >
+                {adding ? (
+                  'Adding…'
+                ) : (
+                  <>
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 8.5 6.5 12.5 13.5 4" />
+                    </svg>
+                    In your bag · View bag
+                  </>
+                )}
+              </button>
+              <p className="ah-muted ah-small ah-product-in-bag">
+                {bagLine.quantity > 1
+                  ? `${bagLine.quantity} in your bag. `
+                  : ''}
+                Change the quantity in your bag.
+              </p>
+            </>
           )}
           {variant.mode === 'sold_out' && (
             <button

@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import type { ReactElement } from 'react';
+import type { ReactElement, RefObject } from 'react';
 
 import { useCart } from '@/features/commerce/use-cart';
 
@@ -66,7 +66,12 @@ export function Icon({
 }
 
 /** Watches the film's end so the header turns solid where the page content starts. */
-export function Header(): ReactElement {
+interface HeaderProps {
+  /** The bag button, so the add-to-bag moment knows where to fly. */
+  readonly bagButtonRef: RefObject<HTMLButtonElement | null>;
+}
+
+export function Header({ bagButtonRef }: HeaderProps): ReactElement {
   const pathname = usePathname();
   const [isSolid, setIsSolid] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -77,13 +82,16 @@ export function Header(): ReactElement {
   const { openBag, openSearch } = useShell();
 
   useEffect((): (() => void) => {
-    const film = document.querySelector<HTMLElement>('.ah-film');
+    const hero = document.querySelector<HTMLElement>('.ah-hero');
     function update(): void {
-      // Pages without the film have content right under the header, so it is solid from the top.
-      if (!film) return setIsSolid(true);
-      // Solid once the film card starts to shrink, so the nav never sits on the photograph.
-      const scrub = film.offsetHeight - window.innerHeight;
-      setIsSolid(window.scrollY > Math.max(0, film.offsetTop + scrub * 0.88));
+      // Pages without the hero film have content right under the header, so it is solid from the top.
+      if (!hero) return setIsSolid(true);
+      // Clear over the film, solid once the page below would scroll up under the nav.
+      const headerHeight =
+        document.querySelector('.ah-header')?.clientHeight ?? 0;
+      setIsSolid(
+        window.scrollY > hero.offsetTop + hero.offsetHeight - headerHeight,
+      );
     }
     const firstId = requestAnimationFrame(update);
     window.addEventListener('scroll', update, { passive: true });
@@ -177,6 +185,7 @@ export function Header(): ReactElement {
           </Link>
           <button
             type="button"
+            ref={bagButtonRef}
             aria-label={bagLabel}
             className="ah-header-bag"
             onClick={openBag}
@@ -233,6 +242,8 @@ export function Header(): ReactElement {
               key={item.image}
               src={item.image}
               alt=""
+              // Lazy: the panel is hidden until opened, and never shown on phones, so they never download these.
+              loading="lazy"
               className={item.image === preview.image ? 'is-shown' : undefined}
             />
           ))}

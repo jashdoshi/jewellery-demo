@@ -14,13 +14,7 @@
 }
 
 /* Display: the one large line on a page that opens with a full-screen image. */
-.ah
-  :is(
-    .ah-film-intro h1,
-    .ah-film-headline,
-    .ah-story-hero h1,
-    .ah-split-copy h1
-  ) {
+.ah :is(.ah-hero-title, .ah-story-hero h1, .ah-split-copy h1) {
   font: var(--type-display);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -28,7 +22,7 @@
 
 /* Title: page and section headings. */
 .ah :is(h1, h2),
-.ah :is(.ah-film-beat, .ah-story-close > p, .ah-points-figure) {
+.ah :is(.ah-story-close > p, .ah-points-figure) {
   font: var(--type-title);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -53,7 +47,8 @@
     .ah-dialog-head h2,
     .ah-content h2,
     .ah-prose h2,
-    .ah-points h2
+    .ah-points h2,
+    .ah-checkout-total dt
   ) {
   font: var(--type-subtitle);
   letter-spacing: 0.1em;
@@ -65,6 +60,7 @@
   :is(
     .ah-button,
     .ah-link,
+    .ah-hero-link,
     .ah-nav a,
     .ah-mega-column a.ah-mega-title,
     .ah-invite-button,
@@ -72,7 +68,10 @@
     .ah-footer h3,
     .ah-footer-start,
     .ah-option legend,
-    .ah-fieldset legend
+    .ah-fieldset legend,
+    .ah-checkout-back,
+    .ah-checkout-step-label,
+    .ah-checkout-section legend
   ) {
   font: var(--type-label);
   letter-spacing: 0.07em;
@@ -90,11 +89,10 @@
     .ah-alert,
     .ah-success,
     .ah-mega-column a:not(.ah-mega-title),
-    .ah-film-photo figcaption,
-    .ah-film-hint,
     .ah-tile-note,
     .ah-promise-label,
     .ah-gift-status,
+    .ah-band-360-hint,
     .ah-bag-suggestions span,
     .ah-bag-info,
     .ah-bag-price,

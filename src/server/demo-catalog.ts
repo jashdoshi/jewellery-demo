@@ -61,6 +61,7 @@ const ringWeights = (base: number): string =>
     ),
   );
 
+// Order is the shop's "featured" order: the first four, all shot on the same grey, lead the homepage.
 const SAMPLES: readonly SampleDefinition[] = [
   {
     handle: 'arc-band',
@@ -105,37 +106,6 @@ const SAMPLES: readonly SampleDefinition[] = [
     ],
   },
   {
-    handle: 'oval-solitaire-pendant',
-    title: 'Oval Solitaire Pendant',
-    description:
-      'A one carat oval lab-grown diamond in a four-claw setting, on a fine 18KT gold chain.',
-    category: 'Pendants',
-    tags: ['pendants', 'lab-grown', 'solitaires', 'gifts'],
-    images: [
-      {
-        url: '/images/diamond-editorial.webp',
-        altText: 'An oval lab-grown diamond pendant on a fine gold chain',
-      },
-      {
-        url: '/images/ah-k2.webp',
-        altText: 'The oval pendant on polished stone',
-      },
-    ],
-    fields: {
-      metal: 'gold',
-      purity: '18KT',
-      weight_mg: '2600',
-      stones:
-        '[{"type":"lab-diamond","quality":"VS1-F","shape":"oval","carat":1,"count":1,"certificate":"IGI certified"}]',
-      certificate: 'IGI certified',
-      stock_type: 'ready',
-      delivery_days: '3',
-      shape: 'oval',
-      colour: 'yellow',
-    },
-    options: [],
-  },
-  {
     handle: 'oval-solitaire-ring',
     title: 'Oval Solitaire Ring',
     description:
@@ -144,8 +114,12 @@ const SAMPLES: readonly SampleDefinition[] = [
     tags: ['solitaires', 'lab-grown'],
     images: [
       {
-        url: '/images/ah-rings.webp',
-        altText: 'An oval solitaire ring on a hand resting on cream silk',
+        url: '/images/home/rings-studio.webp',
+        altText: 'The Oval Solitaire Ring on its own',
+      },
+      {
+        url: '/images/home/rings-worn.webp',
+        altText: 'The Oval Solitaire Ring worn on a hand',
       },
     ],
     fields: {
@@ -165,13 +139,18 @@ const SAMPLES: readonly SampleDefinition[] = [
   {
     handle: 'pear-drop-earrings',
     title: 'Pear Drop Earrings',
-    description: 'Small pear lab-grown diamonds on fine gold hooks.',
+    description:
+      'Pear lab-grown diamonds that drop from small gold huggie hoops.',
     category: 'Earrings',
     tags: ['drops', 'lab-grown', 'gifts'],
     images: [
       {
-        url: '/images/ah-earrings.webp',
-        altText: 'A gold drop earring with a small pear diamond',
+        url: '/images/home/earrings-studio.webp',
+        altText: 'A pair of gold huggie hoops with pear diamond drops',
+      },
+      {
+        url: '/images/home/earrings-worn.webp',
+        altText: 'A pear drop huggie worn at the ear',
       },
     ],
     fields: {
@@ -196,9 +175,12 @@ const SAMPLES: readonly SampleDefinition[] = [
     tags: ['pendants', 'fine-chains', 'lab-grown'],
     images: [
       {
-        url: '/images/ah-pendants.webp',
-        altText:
-          'A fine gold chain with a round diamond pendant at the collarbone',
+        url: '/images/home/pendants-studio.webp',
+        altText: 'A round diamond pendant on a fine gold chain',
+      },
+      {
+        url: '/images/home/pendants-worn.webp',
+        altText: 'The round diamond pendant worn at the collarbone',
       },
     ],
     fields: {
@@ -214,6 +196,37 @@ const SAMPLES: readonly SampleDefinition[] = [
     options: [],
   },
   {
+    handle: 'oval-solitaire-pendant',
+    title: 'Oval Solitaire Pendant',
+    description:
+      'A one carat oval lab-grown diamond in a four-claw setting, on a fine 18KT gold chain.',
+    category: 'Pendants',
+    tags: ['pendants', 'lab-grown', 'solitaires', 'gifts'],
+    images: [
+      {
+        url: '/images/ah-k2.webp',
+        altText: 'The oval pendant on polished stone',
+      },
+      {
+        url: '/images/diamond-editorial.webp',
+        altText: 'The oval lab-grown diamond pendant worn on a fine gold chain',
+      },
+    ],
+    fields: {
+      metal: 'gold',
+      purity: '18KT',
+      weight_mg: '2600',
+      stones:
+        '[{"type":"lab-diamond","quality":"VS1-F","shape":"oval","carat":1,"count":1,"certificate":"IGI certified"}]',
+      certificate: 'IGI certified',
+      stock_type: 'ready',
+      delivery_days: '3',
+      shape: 'oval',
+      colour: 'yellow',
+    },
+    options: [],
+  },
+  {
     handle: 'tennis-and-bangles',
     title: 'Tennis Bracelet and Bangles',
     description:
@@ -222,8 +235,12 @@ const SAMPLES: readonly SampleDefinition[] = [
     tags: ['tennis', 'bangles', 'lab-grown'],
     images: [
       {
-        url: '/images/ah-bangles.webp',
-        altText: 'Thin gold bangles and a diamond tennis bracelet on a wrist',
+        url: '/images/home/bracelets-studio.webp',
+        altText: 'A diamond tennis bracelet with two thin gold bangles',
+      },
+      {
+        url: '/images/home/bracelets-worn.webp',
+        altText: 'The tennis bracelet and bangles worn together on a wrist',
       },
     ],
     fields: {

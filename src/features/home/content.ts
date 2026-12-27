@@ -22,12 +22,22 @@ export const SHAPES = [
 ] as const;
 export type Shape = (typeof SHAPES)[number];
 
-/** The hero film: two chained clips, upscaled, ending on the campaign photograph. `end` is the scroll share the film takes before the card exit. */
-export const FILM = {
-  large: '/film-1920.mp4',
-  small: '/film-1280.mp4',
-  poster: '/film-poster.webp',
-  end: 0.86,
+/**
+ * The hero: one silent campaign film, cut from a single generated clip into necklace, veil and ring shots that
+ * dissolve into each other and loop, slowed to 0.7x with motion-interpolated frames. Phones get a 9:16 cut of
+ * the same clip. Each cut's first frame (hero-*.webp) is drawn by home.css behind it.
+ */
+export const HERO = {
+  film: {
+    desktop: '/films/hero-desktop.mp4',
+    phone: '/films/hero-phone.mp4',
+  },
+  title: 'Worthy of every milestone',
+  body: 'Gold, silver and lab-grown diamonds, made by hand in Mumbai.',
+  links: [
+    { label: 'Shop the collection', href: '/collections/all' },
+    { label: 'Lab-grown diamonds', href: '/collections/lab-grown' },
+  ],
 } as const;
 
 /**

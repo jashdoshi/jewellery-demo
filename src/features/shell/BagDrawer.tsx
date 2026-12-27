@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { FormEvent, ReactElement } from 'react';
 
@@ -86,6 +87,12 @@ export function BagDrawer({
   onClose: () => void;
 }): ReactElement {
   const { cart, setQuantity, remove, saveDetails, checkout } = useCart();
+  const router = useRouter();
+  /** Until Shopify is connected, Checkout opens the preview checkout instead of saying "not live". */
+  function openPreview(): void {
+    onClose();
+    router.push('/checkout');
+  }
   const [rules, setRules] = useState<StoreRules>(DEFAULT_RULES);
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -166,9 +173,18 @@ export function BagDrawer({
           : {}),
       });
       const result = await checkout();
-      if (!result.ok)
+      if (
+        !result.ok &&
+        result.blocks.some((block) => block.reason === 'not_live')
+      )
+        openPreview();
+      else if (!result.ok)
         setMessages(result.blocks.map((block) => blockMessage(block, rules)));
     } catch (error) {
+      if (error instanceof CartError && error.notLive) {
+        openPreview();
+        return;
+      }
       setMessages([
         error instanceof CartError
           ? error.message

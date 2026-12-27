@@ -44,10 +44,13 @@ const EMPTY: ClientCart = {
 };
 let snapshot: ClientCart = EMPTY;
 let loaded = false;
+/** True once the first read of the bag has answered, so pages can tell "empty" from "not read yet". */
+let ready = false;
 const listeners = new Set<() => void>();
 
 function publish(next: ClientCart): ClientCart {
   snapshot = next;
+  ready = true;
   listeners.forEach((listener) => listener());
   return next;
 }
@@ -90,7 +93,11 @@ function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   if (!loaded) {
     loaded = true;
-    void request('GET', '/api/cart').catch(() => undefined);
+    void request('GET', '/api/cart').catch((): void => {
+      // A failed first read still settles the bag as empty, so nothing waits on it forever.
+      ready = true;
+      listeners.forEach((item) => item());
+    });
   }
   return () => listeners.delete(listener);
 }
@@ -169,4 +176,13 @@ export function useCart(): {
     return data;
   }, []);
   return { cart, add, setQuantity, remove, saveDetails, checkout };
+}
+
+/** Whether the bag has been read at least once; false during the first load and on the server. */
+export function useCartReady(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => ready,
+    () => false,
+  );
 }

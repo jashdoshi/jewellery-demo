@@ -2,107 +2,24 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef } from 'react';
-import type { CSSProperties, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 
 import { collectionHref } from '@/features/shell/nav';
 import { SiteShell } from '@/features/shell/SiteShell';
 
-import { CATEGORY_TILES, FILM, SHAPES } from './content';
+import { CATEGORY_TILES, SHAPES } from './content';
 import { FeaturedPieces } from './FeaturedPieces';
 import { GiftBox } from './GiftBox';
+import { HeroFilm } from './HeroFilm';
 import { Promises } from './Promises';
 import { ShapeTile } from './ShapeTile';
-import { useFilm } from './use-film';
-
-const HEADLINE = ['Worthy', 'of', 'every', 'milestone'] as const;
 
 /** Renders the film-first Araaha homepage inside the shared shell. */
 export function Home(): ReactElement {
-  const filmRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const { ready, still } = useFilm(filmRef, videoRef);
-
-  const filmClass = ['ah-film', ready && 'is-ready', still && 'is-still']
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <SiteShell flush>
-      {/* 1. The film. Scroll draws the pendant out of molten gold, then hands over to the photograph. */}
-      <section
-        ref={filmRef}
-        className={filmClass}
-        aria-label="Worthy of every milestone"
-      >
-        <div className="ah-film-viewport">
-          <div className="ah-film-card">
-            <video
-              ref={videoRef}
-              className="ah-film-video"
-              poster={FILM.poster}
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
-            <figure className="ah-film-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/diamond-editorial.webp"
-                alt="An oval lab-grown diamond pendant on a fine gold chain."
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-              />
-              <figcaption>
-                <span className="ah-film-leader" aria-hidden="true" />
-                <span>
-                  <strong>Oval solitaire pendant</strong>
-                  Lab-grown diamond in 18KT gold
-                </span>
-              </figcaption>
-            </figure>
-            <p className="ah-film-beat ah-film-beat--one">
-              Drawn from gold, by hand
-            </p>
-            <p className="ah-film-beat ah-film-beat--two">
-              Made to be worn every day, not kept in a locker
-            </p>
-            <div className="ah-film-intro">
-              <h1>Worthy of every milestone</h1>
-              <p>
-                Gold, silver and lab-grown diamonds from Soni Ladhubhai
-                Jewellers, Mumbai.
-              </p>
-              <Link className="ah-button" href="/collections/all">
-                Shop the collection
-              </Link>
-            </div>
-            <div className="ah-film-copy">
-              {/* The film's closing line repeats the heading as display type. */}
-              <p className="ah-film-headline" aria-hidden="true">
-                {HEADLINE.map((word, index): ReactElement => (
-                  <span key={word} style={{ '--i': index } as CSSProperties}>
-                    {word}
-                  </span>
-                ))}
-              </p>
-              <div className="ah-film-actions">
-                <Link className="ah-button" href="/collections/all">
-                  Shop the collection
-                </Link>
-                <Link className="ah-link" href="/pages/our-story">
-                  Our story
-                </Link>
-              </div>
-            </div>
-          </div>
-          <p className="ah-film-hint" aria-hidden="true">
-            Scroll
-          </p>
-        </div>
-      </section>
+      {/* 1. The campaign film, with the wordmark and two ways into the shop. */}
+      <HeroFilm />
 
       {/* 2. Explore by category. */}
       <section

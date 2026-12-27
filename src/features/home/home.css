@@ -248,222 +248,82 @@
   scroll-margin-top: var(--header);
 }
 
-/* Film: a pinned stage scrubbed by scroll. Every overlay reads --p (0 to 1), set by use-film on the viewport */
-.ah-film {
-  height: 560svh;
-}
-.ah-film-viewport {
-  --p: 0;
-  --card: clamp(0, (var(--p) - 0.9) * 10, 1);
-  --photo: clamp(0, (var(--p) - 0.84) * 25, 1);
-  position: sticky;
-  top: 0;
+/* Hero: the campaign film, full-bleed under the header. The copy sits on the film's calm, hazy left side,
+   over an ivory wash so it reads on every shot of the loop. Phones put it at the foot of a 9:16 cut. */
+.ah-hero {
+  position: relative;
   height: 100svh;
+  min-height: 560px;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--surface) url('/films/hero-desktop.webp') center / cover
+    no-repeat;
 }
-.ah-film-card {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  transform: translateY(
-      calc(max(0px, var(--header) + 16px - 8svh) * var(--card))
-    )
-    scale(calc(1 - 0.16 * var(--card)));
-  border-radius: calc(24px * var(--card));
-  clip-path: inset(50% 0 50% 0);
-}
-/* The opening slit, as in the reference: the scene opens from its horizon line once the first frame is in */
-.ah-film.is-ready .ah-film-card {
-  animation: ah-slit 1400ms cubic-bezier(0.7, 0, 0.2, 1) 120ms forwards;
-}
-.ah-film.is-still .ah-film-card {
-  clip-path: none;
-}
-@keyframes ah-slit {
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.ah-film-video {
+.ah-hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: 50% 100%;
 }
-.ah-film-photo {
+.ah-hero-shade {
   position: absolute;
   inset: 0;
-  margin: 0;
-  opacity: var(--photo);
-}
-.ah-film-photo img {
-  object-position: 50% 100%;
-}
-/* The pendant sits 174px above the bottom of the 1536 x 1024 photograph, centred. Both terms track it under cover */
-.ah-film-photo figcaption {
-  position: absolute;
-  left: calc(50% + 72px);
-  bottom: max(11.3vw, 17%);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  opacity: calc(clamp(0, (var(--p) - 0.86) * 20, 1) * (1 - var(--card)));
-}
-.ah-film-photo figcaption > span:last-child {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.ah-film-leader {
-  width: 48px;
-  height: 1px;
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
-}
-.ah-film-beat {
-  position: absolute;
-  top: 38%;
-  max-width: 20ch;
-  color: var(--ink);
   pointer-events: none;
-}
-.ah-film-beat--one {
-  --in: clamp(0, (var(--p) - 0.16) * 16, 1);
-  --out: clamp(0, (0.42 - var(--p)) * 16, 1);
-  right: 8%;
-  opacity: min(var(--in), var(--out));
-  translate: 0 calc((1 - var(--in)) * 16px);
-}
-.ah-film-beat--two {
-  --in: clamp(0, (var(--p) - 0.5) * 16, 1);
-  --out: clamp(0, (0.72 - var(--p)) * 16, 1);
-  left: var(--pad);
-  max-width: 22ch;
-  opacity: min(var(--in), var(--out));
-  translate: 0 calc((1 - var(--in)) * 16px);
-}
-.ah-film-copy {
-  position: absolute;
-  z-index: 1;
-  top: calc(var(--header) + clamp(24px, 5svh, 64px));
-  left: var(--pad);
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-/* The closing line lands on skin tones, so it brings its own soft ivory ground. */
-.ah-film-copy::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -120px -140px -100px -120px;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--bg) 46%, transparent) 40%,
-    transparent
-  );
-  opacity: clamp(0, (var(--p) - 0.76) * 25, 1);
-  pointer-events: none;
-}
-.ah-film-copy .ah-film-headline {
-  max-width: 9em;
-}
-/* The first screen names the shop and offers the way in; it gives way as soon as the film starts */
-.ah-film-intro {
-  position: absolute;
-  z-index: 1;
-  left: var(--pad);
-  bottom: clamp(48px, 10svh, 96px);
-  max-width: 520px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  opacity: calc(1 - clamp(0, var(--p) * 14, 1));
-  translate: 0 calc(clamp(0, var(--p) * 14, 1) * -16px);
-}
-/* An ivory wash under the first-screen text, gone with it once the film starts */
-.ah-film-card::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 45% 0 0;
   background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--bg) 88%, transparent),
-    transparent
+    to right,
+    color-mix(in srgb, var(--bg) 72%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 38%, transparent) 34%,
+    transparent 58%
   );
-  opacity: calc(1 - clamp(0, var(--p) * 14, 1));
-  pointer-events: none;
 }
-.ah-film.is-still .ah-film-card::after {
-  display: none;
+.ah-hero-copy {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(56px, 12svh, 120px);
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  max-width: min(560px, 44vw);
+  color: var(--ink);
 }
-.ah-film-intro {
-  z-index: 2;
+.ah-hero-title {
+  margin: 0;
 }
-/* Invisible overlays leave the tab order: use-film marks the viewport as the film starts and lands */
-.ah-film-viewport[data-started='true'] .ah-film-intro,
-.ah-film-viewport[data-landed='false'] .ah-film-actions,
-.ah-film.is-still .ah-film-intro {
-  visibility: hidden;
+.ah-hero-body {
+  margin: 0;
+  max-width: 34ch;
 }
-
-.ah-film-intro p {
-  max-width: 38ch;
-}
-.ah-film-intro .ah-button {
+.ah-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 8px;
 }
-/* The closing line arrives a word at a time, like the reference */
-.ah-film-copy .ah-film-headline span {
-  --w: clamp(0, (var(--p) - 0.78 - var(--i) * 0.018) * 30, 1);
-  display: inline-block;
-  margin-right: 0.22em;
-  opacity: var(--w);
-  translate: 0 calc((1 - var(--w)) * 0.25em);
-}
-.ah-film-actions {
-  display: flex;
+.ah-hero-link {
+  display: inline-flex;
   align-items: center;
-  gap: 24px;
-  opacity: clamp(0, (var(--p) - 0.86) * 20, 1);
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
 }
-.ah-film-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  translate: -50% 0;
-  color: var(--muted);
-  opacity: calc(1 - clamp(0, var(--p) * 20, 1));
+.ah-hero-link:first-child {
+  background: var(--accent);
+  color: var(--on-accent);
 }
-.ah-film.is-still {
-  height: auto;
+.ah-hero-link:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--on-accent);
 }
-.ah-film.is-still .ah-film-viewport {
-  --p: 0.9;
-  position: relative;
-  top: 0;
-}
-.ah-film.is-still .ah-film-video,
-.ah-film.is-still .ah-film-hint {
-  display: none;
-}
-/* The next section slides up over the shrinking card */
-.ah-film + .ah-section {
-  position: relative;
-  z-index: 2;
-  margin-top: -6svh;
-  background: var(--bg);
-  border-radius: 28px 28px 0 0;
-}
-.ah-film.is-still + .ah-section {
-  margin-top: 0;
-  border-radius: 0;
+.ah-hero-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Sections */
@@ -847,8 +707,34 @@
   .ah {
     --header: 64px;
   }
+  /* Ten shapes in two rows of five leave the icons tiny and the labels touching, so they scroll in one row instead. */
+  .ah-shapes {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88px;
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .ah-shape {
+    scroll-snap-align: start;
+  }
   .ah-shape--photo {
-    gap: 6px;
+    gap: 8px;
+    aspect-ratio: auto;
+    height: 104px;
+  }
+  /* On a phone the words cover more of the photo, so the shade reaches higher to keep them legible. */
+  .ah-invite::after {
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.66),
+      rgb(0 0 0 / 0.42) 34%,
+      transparent 62%
+    );
   }
   .ah-nav,
   .ah-header-account,
@@ -871,21 +757,29 @@
   .ah-logo-sub {
     font-size: 7px;
   }
-  .ah-film {
-    height: 480svh;
+  .ah-hero {
+    background-image: url('/films/hero-phone.webp');
   }
-
-  .ah-film-copy {
-    gap: 24px;
+  .ah-hero-shade {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 60%, transparent) 34%,
+      transparent 56%
+    );
   }
-  .ah-film-beat {
-    top: 14%;
-  }
-  .ah-film-beat--one {
+  .ah-hero-copy {
     right: var(--pad);
+    bottom: 40px;
+    max-width: none;
+    gap: 14px;
   }
-  .ah-film-photo figcaption {
-    display: none;
+  .ah-hero-links {
+    width: 100%;
+    flex-direction: column;
+  }
+  .ah-hero-link {
+    justify-content: center;
   }
   .ah-pieces {
     grid-template-columns: repeat(2, minmax(0, 1fr));

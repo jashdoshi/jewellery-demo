@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 
+import { PHONE_MEDIA } from '@/features/shell/media';
+
 import type { FilmShape } from './film-layout';
 import type { ShopFilm } from './films';
 
@@ -54,7 +56,6 @@ export function FilmTile({
       <Link className="ah-film-tile-link" href={film.href}>
         <video
           ref={videoRef}
-          src={film.video}
           poster={film.poster}
           style={{ objectPosition: film.focus }}
           muted
@@ -65,7 +66,10 @@ export function FilmTile({
           tabIndex={-1}
           onPlay={(): void => setIsPlaying(true)}
           onPause={(): void => setIsPlaying(false)}
-        />
+        >
+          <source media={PHONE_MEDIA} src={film.phoneVideo} />
+          <source src={film.video} />
+        </video>
         <span className="ah-film-tile-copy">
           <span className="ah-film-tile-title">{film.title}</span>
           <span className="ah-film-tile-action">{film.action}</span>

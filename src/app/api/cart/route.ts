@@ -1,15 +1,12 @@
-/** Route: the bag. GET reads it (including the count for the header), POST adds, PATCH changes quantities, DELETE removes. */
+/**
+ * Route: the bag. GET reads it (including the count for the header), POST adds, PATCH changes quantities, DELETE removes.
+ * Shopify holds the bag when it is connected; until then a demo bag in server memory does (see cart-gateway.ts).
+ */
 import { z } from 'zod';
 
+import { cartGateway } from '@/server/cart-gateway';
 import { HttpError, json, readJson, route } from '@/server/http';
 import { readCartId, writeCartId } from '@/server/session';
-import {
-  addLines,
-  createCart,
-  getCart,
-  removeLines,
-  updateLines,
-} from '@/server/shopify/cart';
 
 const EMPTY = {
   id: null,
@@ -28,7 +25,7 @@ async function existingCartId(): Promise<string> {
 
 export const GET = route(async () => {
   const id = await readCartId();
-  const cart = id ? await getCart(id) : null;
+  const cart = id ? await cartGateway().get(id) : null;
   return json(cart ?? EMPTY);
 });
 
@@ -50,11 +47,12 @@ const addSchema = z.object({
 export const POST = route(async (request: Request) => {
   const { lines } = addSchema.parse(await readJson(request));
   const id = await readCartId();
-  // A bag Shopify has expired or completed is replaced with a new one.
-  const current = id ? await getCart(id) : null;
+  const bags = cartGateway();
+  // A bag that has expired, been completed or (for the demo bag) lost to a restart is replaced with a new one.
+  const current = id ? await bags.get(id) : null;
   const cart = current
-    ? await addLines(current.id, lines)
-    : await createCart(lines);
+    ? await bags.add(current.id, lines)
+    : await bags.create(lines);
   if (cart.id !== id) await writeCartId(cart.id);
   return json(cart);
 });
@@ -69,12 +67,12 @@ const updateSchema = z.object({
 
 export const PATCH = route(async (request: Request) => {
   const { lines } = updateSchema.parse(await readJson(request));
-  return json(await updateLines(await existingCartId(), lines));
+  return json(await cartGateway().update(await existingCartId(), lines));
 });
 
 const removeSchema = z.object({ lineIds: z.array(z.string()).min(1) });
 
 export const DELETE = route(async (request: Request) => {
   const { lineIds } = removeSchema.parse(await readJson(request));
-  return json(await removeLines(await existingCartId(), lineIds));
+  return json(await cartGateway().remove(await existingCartId(), lineIds));
 });

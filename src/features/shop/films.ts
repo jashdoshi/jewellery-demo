@@ -2,6 +2,8 @@
 
 export interface ShopFilm {
   readonly video: string;
+  /** A 720p encode for phones, about a third of the size; the tile is never wider than the screen there. */
+  readonly phoneVideo: string;
   readonly poster: string;
   readonly title: string;
   readonly action: string;
@@ -12,9 +14,10 @@ export interface ShopFilm {
 
 const film = (
   name: string,
-  details: Omit<ShopFilm, 'video' | 'poster'>,
+  details: Omit<ShopFilm, 'video' | 'phoneVideo' | 'poster'>,
 ): ShopFilm => ({
   video: `/films/${name}.mp4`,
+  phoneVideo: `/films/${name}-phone.mp4`,
   poster: `/films/${name}.jpg`,
   ...details,
 });

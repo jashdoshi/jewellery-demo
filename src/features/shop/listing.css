@@ -168,8 +168,11 @@
   opacity: 0;
   transition: opacity var(--duration-medium) var(--ease);
 }
-.ah-product-tile-link:hover .ah-product-tile-hover {
-  opacity: 1;
+/* The worn photo shows on hover with a mouse only; on touch a tap opens the product instead. */
+@media (hover: hover) and (pointer: fine) {
+  .ah-product-tile-link:is(:hover, :focus-visible) .ah-product-tile-hover {
+    opacity: 1;
+  }
 }
 .ah-product-tile-status {
   position: absolute;
