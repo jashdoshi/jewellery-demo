@@ -91,6 +91,8 @@ export interface ProductCard {
   readonly soldOut: boolean;
   readonly enquire: boolean;
   readonly stockLabel: string;
+  /** A short label over the photo, such as "Most loved" (see product-label.ts); null when there is none. */
+  readonly label: string | null;
 }
 
 export interface FacetOption {

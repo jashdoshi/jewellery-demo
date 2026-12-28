@@ -7,7 +7,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { BagDrawer } from './BagDrawer';
 import { BagFlight } from './BagFlight';
 import type { BagFlightHandle } from './BagFlight';
-import { sans, wordmark } from './fonts';
+import { sans, serif, wordmark } from './fonts';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { SearchPanel } from './SearchPanel';
@@ -44,7 +44,9 @@ export function SiteShell({
   );
   return (
     <ShellContext.Provider value={controls}>
-      <div className={`ah ${wordmark.variable} ${sans.variable}`}>
+      <div
+        className={`ah ${wordmark.variable} ${sans.variable} ${serif.variable}`}
+      >
         <a className="ah-skip" href="#main">
           Skip to content
         </a>

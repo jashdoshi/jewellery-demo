@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import type { ReactElement, ReactNode } from 'react';
 
-import { sans, wordmark } from '@/features/shell/fonts';
+import { sans, serif, wordmark } from '@/features/shell/fonts';
 import '@/features/home/home.css';
 import '@/features/shell/shop.css';
 import './checkout.css';
@@ -23,7 +23,9 @@ export function CheckoutShell({
     </svg>
   );
   return (
-    <div className={`ah ah-checkout ${wordmark.variable} ${sans.variable}`}>
+    <div
+      className={`ah ah-checkout ${wordmark.variable} ${sans.variable} ${serif.variable}`}
+    >
       <header className="ah-checkout-head">
         {back.onClick ? (
           <button

@@ -181,6 +181,10 @@
   padding: 2px 8px;
   background: var(--bg);
 }
+/* A label such as "Most loved": the same chip, in crimson, so it reads as a note rather than a warning. */
+.ah-product-tile-status--label {
+  color: var(--accent);
+}
 .ah-product-tile-price {
   color: var(--muted);
 }
@@ -237,6 +241,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 .ah-film-tile-copy {
   position: absolute;

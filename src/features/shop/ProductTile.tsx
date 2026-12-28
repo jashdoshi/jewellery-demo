@@ -1,4 +1,4 @@
-/** Presentation: one product in a grid. Price, availability and the wishlist heart; sold-out and Enquire pieces say so. */
+/** Presentation: one product in a grid. Price, availability and the wishlist heart; sold-out and Enquire pieces say so, others may carry a label such as "Most loved". */
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 
@@ -20,6 +20,8 @@ export function ProductTile({
     : product.enquire
       ? 'Enquire to order'
       : null;
+  // One badge at a time: whether it can be bought matters more than "Most loved".
+  const badge = status ?? product.label;
   return (
     <article className="ah-product-tile">
       <Link
@@ -45,7 +47,17 @@ export function ProductTile({
               loading="lazy"
             />
           )}
-          {status && <span className="ah-product-tile-status">{status}</span>}
+          {badge && (
+            <span
+              className={
+                status
+                  ? 'ah-product-tile-status'
+                  : 'ah-product-tile-status ah-product-tile-status--label'
+              }
+            >
+              {badge}
+            </span>
+          )}
         </span>
         <span className="ah-product-tile-name">{product.title}</span>
         <span className="ah-product-tile-price">

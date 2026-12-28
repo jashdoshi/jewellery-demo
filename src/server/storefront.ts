@@ -9,6 +9,7 @@ import type {
   ProductCard,
 } from '@/features/catalog/listing';
 import { priceBand, titleCase } from '@/features/catalog/listing';
+import { productLabel } from '@/features/catalog/product-label';
 import type { MetalRates, PricingSettings } from '@/features/pricing';
 
 import { SAMPLE_RATES, SAMPLE_SETTINGS, sampleProducts } from './demo-catalog';
@@ -118,6 +119,7 @@ export function toCard(
       product.spec.stockType === 'made_to_order'
         ? `Made to order${days ? `, ${days} days` : ''}`
         : 'Ready to ship',
+    label: productLabel(product.tags),
   };
 }
 

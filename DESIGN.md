@@ -3,7 +3,7 @@
 Reference: supplied 6.109-second video. The website inside the laptop is the implementation target.
 
 - Light ivory page (#fffdf9), beige kept for one or two bands, near-black type, deep red (#8c111c) footer and primary buttons, berry for the wordmark only, richly refracting emerald and reflective yellow gold.
-- One typeface, Jost, in six styles (display, title, subtitle, label, body, small), all set in `src/features/shell/type.css`. Headings and labels are letter-spaced capitals; Bodoni Moda is for the araaha wordmark only.
+- Two typefaces in six styles (display, title, subtitle, label, body, small), all set in `src/features/shell/type.css`, one voice each. Newsreader, light and in sentence case, names things: headings and the names on cards and tiles (chosen as the nearest free match to the Apris headings on houseofquadri.com). Jost in letter-spaced capitals is for what is pressed or used to navigate: buttons, menus, form legends, shape names. Plain Jost is for what is read: descriptions, prices, product names on tiles. Bodoni Moda is for the araaha wordmark only.
 - Thin 80px desktop header, centered wordmark, collection links to the left, functional information menu to the right.
 - One pinned viewport spans the stone, setting, necklace and worn portrait phases.
 - Generous negative space and soft ground shadow; no cards or decorative gradients.

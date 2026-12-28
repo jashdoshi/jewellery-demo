@@ -12,7 +12,17 @@ import { ShapeIcon } from './Shapes';
 const shapeImage = (shape: Shape): string =>
   `/images/shapes/${shape.toLowerCase()}.webp`;
 
-export function ShapeTile({ shape }: { shape: Shape }): ReactElement {
+/**
+ * @param isCopy - the second run of a looping row: hidden from screen readers and skipped by Tab, since it repeats
+ *   the first
+ */
+export function ShapeTile({
+  shape,
+  isCopy = false,
+}: {
+  shape: Shape;
+  isCopy?: boolean;
+}): ReactElement {
   const [hasPhoto, setHasPhoto] = useState(true);
   const imageRef = useRef<HTMLImageElement>(null);
 
@@ -26,6 +36,11 @@ export function ShapeTile({ shape }: { shape: Shape }): ReactElement {
     <Link
       className={hasPhoto ? 'ah-shape ah-shape--photo' : 'ah-shape'}
       href={`/collections/all?shape=${shape.toLowerCase()}`}
+      {...(isCopy && {
+        'aria-hidden': true,
+        tabIndex: -1,
+        'data-copy': '',
+      })}
     >
       {hasPhoto ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -34,8 +49,8 @@ export function ShapeTile({ shape }: { shape: Shape }): ReactElement {
           src={shapeImage(shape)}
           alt=""
           loading="lazy"
-          width={800}
-          height={800}
+          width={400}
+          height={400}
           onError={(): void => setHasPhoto(false)}
         />
       ) : (

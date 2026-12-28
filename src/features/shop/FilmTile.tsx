@@ -10,8 +10,11 @@ import { PHONE_MEDIA } from '@/features/shell/media';
 import type { FilmShape } from './film-layout';
 import type { ShopFilm } from './films';
 
-/** How much of the tile must show before it plays. */
-const PLAY_THRESHOLD = 0.25;
+/**
+ * The film starts one screen before it scrolls in, so on a phone connection its first frames have arrived by the
+ * time it is seen. Starting only once it showed left the tile blank while it buffered.
+ */
+const START_AHEAD = '100% 0px';
 
 export function FilmTile({
   film,
@@ -37,7 +40,7 @@ export function FilmTile({
         if (!entry?.isIntersecting) video.pause();
         else if (wantsPlayRef.current) void play(video);
       },
-      { threshold: PLAY_THRESHOLD },
+      { rootMargin: START_AHEAD },
     );
     observer.observe(video);
     return (): void => observer.disconnect();
@@ -57,7 +60,13 @@ export function FilmTile({
         <video
           ref={videoRef}
           poster={film.poster}
-          style={{ objectPosition: film.focus }}
+          // The poster is painted behind the video too: Safari drops the poster as soon as play() is called,
+          // and the tile would show blank until the first frame decodes.
+          style={{
+            objectPosition: film.focus,
+            backgroundImage: `url(${film.poster})`,
+            backgroundPosition: film.focus,
+          }}
           muted
           loop
           playsInline

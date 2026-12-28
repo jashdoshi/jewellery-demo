@@ -552,6 +552,20 @@
 .ah-shape--photo:hover img {
   transform: scale(1.04);
 }
+/* The second run of shapes only exists for the phone row's loop. */
+.ah-shape[data-copy] {
+  display: none;
+}
+
+/* Questions: a short accordion, centred under the promise, with the rest on /faq */
+.ah-home-faq {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+}
+.ah-home-faq-list {
+  width: min(720px, 100%);
+}
 
 /* Pieces */
 .ah-pieces {
@@ -682,20 +696,24 @@
   }
 }
 @media (max-width: 760px) {
-  /* Phones: six columns would be thumbnails, so the row keeps going past the edge and scrolls sideways. */
+  /* Phones, after houseofquadri.com: each photo takes most of the width and the next peeks in at the edge, so
+     the row reads as swipeable; it snaps one photo at a time, with the words under it, left aligned. */
   .ah-tiles {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 42vw;
+    grid-auto-columns: 83vw;
+    gap: 16px;
     margin-inline: calc(var(--pad) * -1);
     padding-inline: var(--pad);
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--pad);
     scrollbar-width: none;
   }
   .ah-tile {
     scroll-snap-align: start;
+    text-align: left;
   }
   .ah-editorial {
     grid-template-columns: minmax(0, 1fr);
@@ -707,7 +725,7 @@
   .ah {
     --header: 64px;
   }
-  /* Ten shapes in two rows of five leave the icons tiny and the labels touching, so they scroll in one row instead. */
+  /* Ten shapes in one row that drifts sideways and loops (ShapeRow.tsx). No scroll snap: it would fight the drift. */
   .ah-shapes {
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -715,12 +733,11 @@
     margin-inline: calc(var(--pad) * -1);
     padding-inline: var(--pad);
     overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--pad);
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
-  .ah-shape {
-    scroll-snap-align: start;
+  .ah-shape[data-copy] {
+    display: flex;
   }
   .ah-shape--photo {
     gap: 8px;
@@ -744,9 +761,16 @@
   .ah-header-menu {
     display: inline-flex !important;
   }
+  /* The wordmark sits in the middle: the left group dissolves so the menu and the logo take a column each. */
   .ah-header-top {
     height: 64px;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .ah-header-left {
+    display: contents;
+  }
+  .ah-header-menu {
+    justify-self: start;
   }
   .ah-header-right {
     gap: 16px;
@@ -809,6 +833,9 @@
   .ah {
     animation: none !important;
     transition: none !important;
+  }
+  .ah .ah-shape[data-copy] {
+    display: none;
   }
 }
 

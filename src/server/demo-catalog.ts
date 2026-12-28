@@ -69,7 +69,7 @@ const SAMPLES: readonly SampleDefinition[] = [
     description:
       'A quiet curve in polished gold, 3.5 mm wide. Made to be worn every day.',
     category: 'Rings',
-    tags: ['bands', 'stackables', 'gifts'],
+    tags: ['bands', 'stackables', 'gifts', 'label:Most loved'],
     images: [
       {
         url: '/images/arc-band-yellow.webp',
@@ -111,7 +111,7 @@ const SAMPLES: readonly SampleDefinition[] = [
     description:
       'An oval lab-grown diamond on a slim 18KT band. Simple enough for every day.',
     category: 'Rings',
-    tags: ['solitaires', 'lab-grown'],
+    tags: ['solitaires', 'lab-grown', 'label:Bestseller'],
     images: [
       {
         url: '/images/home/rings-studio.webp',
@@ -142,7 +142,7 @@ const SAMPLES: readonly SampleDefinition[] = [
     description:
       'Pear lab-grown diamonds that drop from small gold huggie hoops.',
     category: 'Earrings',
-    tags: ['drops', 'lab-grown', 'gifts'],
+    tags: ['drops', 'lab-grown', 'gifts', 'label:New'],
     images: [
       {
         url: '/images/home/earrings-studio.webp',
