@@ -18,6 +18,7 @@ import type { CheckoutBlock } from '@/features/commerce/use-cart';
 
 import { Dialog } from './Dialog';
 import { rupees } from './format';
+import { startScreenChange } from './ScreenCurtain';
 
 interface StoreRules {
   ordersPaused: boolean;
@@ -90,6 +91,7 @@ export function BagDrawer({
   const router = useRouter();
   /** Until Shopify is connected, Checkout opens the preview checkout instead of saying "not live". */
   function openPreview(): void {
+    startScreenChange('/checkout');
     onClose();
     router.push('/checkout');
   }

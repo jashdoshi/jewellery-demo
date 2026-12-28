@@ -271,6 +271,10 @@
   justify-content: space-between;
   align-items: center;
 }
+/* The heading takes focus when the dialog opens (Dialog.tsx) but is not a control and is not in the tab order. */
+.ah-dialog-head h2:focus {
+  outline: none;
+}
 
 /* Search */
 .ah-search-form {

@@ -1,8 +1,9 @@
-/** Application shell: provides metadata, link previews, analytics and global visual tokens. */
+/** Application shell: provides metadata, link previews, analytics, global visual tokens and the logo screen between pages. */
 import type { Metadata } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 
 import { Analytics } from '@/features/commerce/AnalyticsScripts';
+import { ScreenCurtain } from '@/features/shell/ScreenCurtain';
 
 import './globals.css';
 
@@ -47,6 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <ScreenCurtain />
         {children}
         <Analytics />
       </body>

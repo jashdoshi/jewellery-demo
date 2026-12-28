@@ -1,0 +1,82 @@
+/* The ivory logo screen (ScreenCurtain.tsx). On a full page load it is in the first HTML and the intro animation alone
+   lifts it, with or without JavaScript; between pages the script switches it to cover, then reveal. Each phase is
+   one opacity fade, which suits reduced motion as it is. It sits above every layer of the page (header 30, the
+   add-to-bag flight 40, the skip link 50); open dialogs live in the browser's top layer, and every link inside one
+   closes it before the page changes. */
+.ah-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  animation: ah-curtain-out var(--curtain-intro-fade) var(--ease)
+    var(--curtain-intro-hold) both;
+}
+.ah-curtain[data-phase='cover'] {
+  animation: ah-curtain-in var(--curtain-cover-fade) var(--ease) both;
+}
+.ah-curtain[data-phase='hold'] {
+  animation: none;
+  opacity: 1;
+  visibility: visible;
+}
+.ah-curtain[data-phase='reveal'] {
+  animation: ah-curtain-out var(--curtain-reveal-fade) var(--ease) both;
+}
+
+/* The header's wordmark, a size up: the logo, not a text style, as in the header and the add-to-bag flight. */
+.ah-curtain-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: var(--logo);
+  font-family: var(--ah-wordmark), Georgia, serif;
+  font-size: clamp(40px, 3.2vw, 52px);
+  font-variation-settings: 'opsz' 12;
+}
+.ah-curtain[data-phase='intro'] .ah-curtain-logo {
+  animation: ah-curtain-in var(--curtain-logo-fade) var(--ease) both;
+}
+.ah-curtain-name {
+  font-size: 1em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ah-curtain-sub {
+  margin-top: 0.08em;
+  padding-left: 0.42em;
+  font-size: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+/* Visibility steps with the fade, so the screen takes taps while it shows and lets them through once it has gone. */
+@keyframes ah-curtain-in {
+  from {
+    opacity: 0;
+    visibility: visible;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@keyframes ah-curtain-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media print {
+  .ah-curtain {
+    display: none;
+  }
+}

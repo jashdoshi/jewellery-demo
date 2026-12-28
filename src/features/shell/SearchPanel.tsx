@@ -10,6 +10,7 @@ import { api } from '@/features/commerce/api';
 import { track } from '@/features/commerce/analytics';
 
 import { Dialog } from './Dialog';
+import { startScreenChange } from './ScreenCurtain';
 
 interface Suggestions {
   products: {
@@ -56,8 +57,10 @@ export function SearchPanel({
     const term = query.trim();
     if (!term) return;
     track('search', { search_term: term });
+    const destination = `/search?q=${encodeURIComponent(term)}`;
+    startScreenChange(destination);
     onClose();
-    router.push(`/search?q=${encodeURIComponent(term)}`);
+    router.push(destination);
   }
 
   return (

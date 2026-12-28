@@ -6,6 +6,18 @@ import type { ReactElement, ReactNode } from 'react';
 
 import { Icon } from './Header';
 
+/**
+ * Opening a modal dialog puts focus on its first control, the close button, and iOS Safari draws the focus ring
+ * there even when the dialog was opened with a tap. Start on the heading instead: screen readers announce it and
+ * one Tab still reaches the close button, with its ring. Content that focuses itself (the search field) is left be.
+ */
+function startOnHeading(
+  closeButton: HTMLButtonElement | null,
+  heading: HTMLHeadingElement | null,
+): void {
+  if (document.activeElement === closeButton) heading?.focus();
+}
+
 export function Dialog({
   open,
   onClose,
@@ -20,10 +32,15 @@ export function Dialog({
   children: ReactNode;
 }): ReactElement {
   const ref = useRef<HTMLDialogElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   useEffect((): void => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      startOnHeading(closeRef.current, headingRef.current);
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
@@ -39,8 +56,11 @@ export function Dialog({
     >
       <div className="ah-dialog-body">
         <div className="ah-dialog-head">
-          <h2>{label}</h2>
+          <h2 ref={headingRef} tabIndex={-1}>
+            {label}
+          </h2>
           <button
+            ref={closeRef}
             type="button"
             className="ah-icon-button"
             aria-label="Close"

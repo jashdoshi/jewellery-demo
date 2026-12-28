@@ -10,7 +10,7 @@ Reference: supplied 6.109-second video. The website inside the laptop is the imp
 - Responsive height based on the small viewport, capped pixel density, shared chain-link geometry.
 - Reduced motion uses a static final portrait and normal document flow.
 
-- A small diamond-and-interlocking-rings emblem fills in gold on an ivory opening screen as scene resources initialize.
+- The logo screen (`src/features/shell/ScreenCurtain.tsx`): the berry wordmark alone on the ivory page. Every full page load opens on it for about a second, and it covers each change of page: it fades in on the tap, holds at least half a second and fades to the new page. Back and forward show it at once. Same-page changes (filters, sort), new tabs and the owner's /admin are left alone, and it lifts by itself after six seconds if a page never arrives.
 
 - Product page: large sticky ring photograph beside a white configurator; square option buttons, discreet metal swatches and a ruled, itemised INR price breakdown.
 
